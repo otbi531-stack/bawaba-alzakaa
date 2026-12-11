@@ -4387,7 +4387,7 @@ function renderBox(){
   const tabs=`<div class="shoptabs boxtabs"><button class="${boxTab==='games'?'on':''}" data-bt="games">🎮 ألعاب مميزة</button><button class="${boxTab==='mons'?'on':''}" data-bt="mons">🐲 وحوشي</button></div>`;
   if(boxTab==='mons'){box.innerHTML=tabs+'<div id="monsView"></div>';box.querySelectorAll('[data-bt]').forEach(b=>b.onclick=()=>{boxTab=b.dataset.bt;shopPend=null;renderBox()});renderMons();return}
   const exp=LS.get('bw_chest','chest1'),nOpen=CHESTS.filter(chestOpen).length;
-  box.innerHTML=tabs+`<a class="worldban" href="world.html"><span>🏝️</span><div><b>عالم المغامرة ثلاثي الأبعاد</b><small>جزيرة القراصنة — تجوّل مع ريشة 🦜 والعب في المحطات (تجريبي)</small></div></a><div class="boxhead"><div class="chest">🗝️</div><div><h3>صناديق الكنوز</h3><div class="meta">${CHESTS.length} صناديق · في كل صندوق 5 ألعاب · معك <b>${stars} ⭐</b> · فتحت ${nOpen} من ${CHESTS.length}</div>${adminOn()?'<div class="adminchip">👑 وضع الإدارة: كل الصناديق مفتوحة للمراجعة</div>':''}</div></div>
+  box.innerHTML=tabs+`<a class="worldban" href="world.html"><span>🏝️</span><div><b>🌍 عوالم بوابة الذكاء (ثلاثي الأبعاد)</b><small>جزيرة القراصنة: الشاطئ — اقفز واجمع العملات مع صديقك مرجان 🤖 (تجريبي)</small></div></a><div class="boxhead"><div class="chest">🗝️</div><div><h3>صناديق الكنوز</h3><div class="meta">${CHESTS.length} صناديق · في كل صندوق 5 ألعاب · معك <b>${stars} ⭐</b> · فتحت ${nOpen} من ${CHESTS.length}</div>${adminOn()?'<div class="adminchip">👑 وضع الإدارة: كل الصناديق مفتوحة للمراجعة</div>':''}</div></div>
    ${CHESTS.map((ch,ci)=>{const op=chestOpen(ch),ex=exp===ch.id,gs=ch.games.map(id=>GAMES.find(g=>g.id===id)).filter(Boolean),an=chestAnim===ch.id;
      return `<div class="chestbox th-${ch.th} ${op?'open':'locked'} ${ex?'ex':''}" data-chest="${ch.id}">
       <button class="chhead" data-chx="${ch.id}"><span class="chsvg ${an?'anim':''}">${chestSVG(ch.th,op)}</span><span class="chinfo"><b>${ch.name}</b><small>${ch.free?'🎁 مجاني للجميع':op?'✅ مفتوح':'🔒 '+ch.cost+' ⭐ · '+ch.cost/10+' ريالات'} · ${gs.map(g=>g.emoji).join(' ')}</small></span><span class="chcar">${ex?'▲':'▼'}</span></button>
@@ -4559,7 +4559,7 @@ async function openAdmin(){
 $('#admBack').onclick=()=>{hide('adm');history.replaceState(null,'',location.pathname)};
 $('#admRef').onclick=()=>openAdmin();
 // ---- Auto-update: reload when a newer version is published
-const APP_VERSION='2026.12.11-92';
+const APP_VERSION='2026.12.11-93';
 (async()=>{try{if(!/^https?:/.test(location.protocol))return;const r=await fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text(),m=t.match(/const APP_VERSION='([^']+)'/);
   if(m&&m[1]!==APP_VERSION&&sessionStorage.getItem('bw_upd')!==m[1]){sessionStorage.setItem('bw_upd',m[1]);location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash)}}catch(e){}})();
 // ---- Friends: invite codes, preset voice messages, challenges, leaderboard
