@@ -393,7 +393,7 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px;text-align:center}
 .rmsg{position:absolute;top:38%;left:0;right:0;text-align:center;font-size:34px;font-weight:900;text-shadow:0 3px 0 rgba(0,0,0,.4);opacity:0;pointer-events:none}
 .rmsg.show{animation:rmsg 1s ease}@keyframes rmsg{0%{opacity:0;transform:scale(.4)}20%{opacity:1;transform:scale(1.15)}70%{opacity:1;transform:scale(1)}100%{opacity:0;transform:translateY(-30px)}}
 .chestbox{border-radius:22px;margin:0 0 12px;padding:8px;box-shadow:0 6px 0 rgba(0,0,0,.12);color:#fff}
-.chestbox.th-pirate{background:linear-gradient(135deg,#B07A45,#6B4423)}.chestbox.th-gold{background:linear-gradient(135deg,#F5B400,#9A3412)}.chestbox.th-castle{background:linear-gradient(135deg,#9CA3AF,#475569)}.chestbox.th-shoot{background:linear-gradient(135deg,#EF4444,#14532D)}.chestbox.th-knight{background:linear-gradient(135deg,#F59E0B,#1E3A8A)}.chestbox.th-ocean{background:linear-gradient(135deg,#22D3EE,#0E7490)}
+.chestbox.th-pirate{background:linear-gradient(135deg,#B07A45,#6B4423)}.chestbox.th-gold{background:linear-gradient(135deg,#F5B400,#9A3412)}.chestbox.th-castle{background:linear-gradient(135deg,#9CA3AF,#475569)}.worldban{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff;background:linear-gradient(135deg,#0EA5E9,#16A34A);border-radius:18px;padding:12px 14px;margin:10px 0;box-shadow:0 6px 16px rgba(0,0,0,.18)}.worldban span{font-size:38px}.worldban b{display:block;font-size:17px}.worldban small{opacity:.92}.chestbox.th-shoot{background:linear-gradient(135deg,#EF4444,#14532D)}.chestbox.th-knight{background:linear-gradient(135deg,#F59E0B,#1E3A8A)}.chestbox.th-ocean{background:linear-gradient(135deg,#22D3EE,#0E7490)}
 .chhead{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;color:#fff;font:inherit;text-align:right;cursor:pointer;padding:2px 4px}
 .chsvg{flex:none;display:block;filter:drop-shadow(0 4px 6px rgba(0,0,0,.3))}.chestbox.locked .chsvg{animation:chest 2.6s ease-in-out infinite}.chsvg.anim{animation:chpop .9s ease-out}@keyframes chpop{0%{transform:scale(.6) rotate(-10deg)}60%{transform:scale(1.15) rotate(4deg)}100%{transform:none}}
 .chsvg .glow{animation:glow 1.6s ease-in-out infinite}@keyframes glow{50%{opacity:.4}}
@@ -1373,6 +1373,7 @@ function result(score,total,msg){
   $('#again').onclick=()=>openGame(curId,LEVELED.has(curId)?curLv:undefined);if($('#home'))$('#home').onclick=()=>$('#gBack').click();
   if($('#lvNext'))$('#lvNext').onclick=()=>openGame(curId,curLv+1);if($('#lvMap'))$('#lvMap').onclick=()=>openGame(curId);
   if(LEVELED.has(curId)&&s>=1&&curLv===LVN)setTimeout(()=>{confetti();SFX.fanfare()},900);
+  if(sessionStorage.getItem('bw_from_world')===curId){const WP=LS.get('bw_world',{});WP[curId]=Math.max(WP[curId]||0,s);LS.set('bw_world',WP);const wb=document.createElement('button');wb.className='btn pri';wb.style.cssText='display:block;margin:12px auto 0;font-size:18px';wb.textContent='🏝️ العودة إلى الجزيرة';wb.onclick=()=>{location.href='world.html'};area.appendChild(wb)}
 }
 function quiz(items,{prompt,show,answer,pool,txt,reveal}){
   let i=0,score=0;
@@ -4382,7 +4383,7 @@ function renderBox(){
   const tabs=`<div class="shoptabs boxtabs"><button class="${boxTab==='games'?'on':''}" data-bt="games">🎮 ألعاب مميزة</button><button class="${boxTab==='mons'?'on':''}" data-bt="mons">🐲 وحوشي</button></div>`;
   if(boxTab==='mons'){box.innerHTML=tabs+'<div id="monsView"></div>';box.querySelectorAll('[data-bt]').forEach(b=>b.onclick=()=>{boxTab=b.dataset.bt;shopPend=null;renderBox()});renderMons();return}
   const exp=LS.get('bw_chest','chest1'),nOpen=CHESTS.filter(chestOpen).length;
-  box.innerHTML=tabs+`<div class="boxhead"><div class="chest">🗝️</div><div><h3>صناديق الكنوز</h3><div class="meta">${CHESTS.length} صناديق · في كل صندوق 5 ألعاب · معك <b>${stars} ⭐</b> · فتحت ${nOpen} من ${CHESTS.length}</div>${adminOn()?'<div class="adminchip">👑 وضع الإدارة: كل الصناديق مفتوحة للمراجعة</div>':''}</div></div>
+  box.innerHTML=tabs+`<a class="worldban" href="world.html"><span>🏝️</span><div><b>عالم المغامرة ثلاثي الأبعاد</b><small>جزيرة القراصنة — تجوّل مع ريشة 🦜 والعب في المحطات (تجريبي)</small></div></a><div class="boxhead"><div class="chest">🗝️</div><div><h3>صناديق الكنوز</h3><div class="meta">${CHESTS.length} صناديق · في كل صندوق 5 ألعاب · معك <b>${stars} ⭐</b> · فتحت ${nOpen} من ${CHESTS.length}</div>${adminOn()?'<div class="adminchip">👑 وضع الإدارة: كل الصناديق مفتوحة للمراجعة</div>':''}</div></div>
    ${CHESTS.map((ch,ci)=>{const op=chestOpen(ch),ex=exp===ch.id,gs=ch.games.map(id=>GAMES.find(g=>g.id===id)).filter(Boolean),an=chestAnim===ch.id;
      return `<div class="chestbox th-${ch.th} ${op?'open':'locked'} ${ex?'ex':''}" data-chest="${ch.id}">
       <button class="chhead" data-chx="${ch.id}"><span class="chsvg ${an?'anim':''}">${chestSVG(ch.th,op)}</span><span class="chinfo"><b>${ch.name}</b><small>${ch.free?'🎁 مجاني للجميع':op?'✅ مفتوح':'🔒 '+ch.cost+' ⭐ · '+ch.cost/10+' ريالات'} · ${gs.map(g=>g.emoji).join(' ')}</small></span><span class="chcar">${ex?'▲':'▼'}</span></button>
@@ -4554,7 +4555,7 @@ async function openAdmin(){
 $('#admBack').onclick=()=>{hide('adm');history.replaceState(null,'',location.pathname)};
 $('#admRef').onclick=()=>openAdmin();
 // ---- Auto-update: reload when a newer version is published
-const APP_VERSION='2026.12.11-90';
+const APP_VERSION='2026.12.11-91';
 (async()=>{try{if(!/^https?:/.test(location.protocol))return;const r=await fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text(),m=t.match(/const APP_VERSION='([^']+)'/);
   if(m&&m[1]!==APP_VERSION&&sessionStorage.getItem('bw_upd')!==m[1]){sessionStorage.setItem('bw_upd',m[1]);location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash)}}catch(e){}})();
 // ---- Friends: invite codes, preset voice messages, challenges, leaderboard
@@ -4825,6 +4826,7 @@ render();
   if(user){try{profile=await B.load(user.uid);profile.kids=profile.kids||[];profile.owned=profile.owned||[]}catch(e){profile={owned:[],kids:[]}}
     if(!activeKid())kidId=profile.kids[0]?profile.kids[0].id:null}
   setKid(kidId);setView(view);giveWelcome();startWatch();ensureSocial();if(location.hash==='#admin'&&isAdmin())openAdmin();
+  try{const qp=new URLSearchParams(location.search),pg=qp.get('play');if(pg&&GAMES.some(g=>g.id===pg)){if(qp.get('from')==='world')sessionStorage.setItem('bw_from_world',pg);history.replaceState(null,'',location.pathname);greeted=true;setTimeout(()=>openGame(pg),300)}}catch(e){}
   setTimeout(()=>{if(!greeted)greet(false)},900);
 })();
 </script>
