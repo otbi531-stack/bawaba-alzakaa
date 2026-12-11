@@ -1334,7 +1334,7 @@ const LVNAME={archery:['الهدف الثابت','بداية الريح','اله
  duel:['المبارزة الأولى','الفارس الأحمر','ضربتان متتاليتان','الفارس الأسود','خدعة الاتجاه','فارس الرمال','ثلاث ضربات','الخصوم الأربعة','الفارس المقنّع','بطل البطولة 👑'],
  horserace:['شوط التدريب','الشوط الأول','مضمار الوحل','سباق السرعة','غروب الصحراء','حواجز القش','سباق طويل','سباق ليلي 🌙','الأبطال','كأس الصحراء 👑'],
  showjump:['حواجز صغيرة','الجولة الأولى','حواجز عالية','المزدوج','قفزة الماء','الجولة السريعة','الثلاثي','سباق الغروب','جولة ليلية 🌙','البطولة الكبرى 👑'],
- hunt:['أول صيد','الأرانب السريعة','غزلان البر','الثعلب الماكر','رياح الصحراء','قطيع الغزلان','المها النادرة','صيد الغروب','الصيّاد الخبير','سيد البرّ 👑'],
+ hunt:['🏜️ الكثبان الذهبية','🏜️ الكثبان: الغزلان','🌳 وادي السَّمُر','🌳 الوادي: الثلاثي','⛰️ الجبال الصخرية','⛰️ الجبال: المها والغزال','🌴 الواحة','🌴 الواحة: القطيع','🌅 سهل الغروب','🌅 سيد البرّ 👑'],
  birds:['أول طلقة','الحجل الطائر','الصقر المحمي','أسراب صغيرة','البط السابح','أسراب كبيرة','ضفاف البحيرة','صيد الغروب','العين الصقرية','ملك الصيد 👑'],
  snipe:['أول مهمة','نوافذ المدينة','المدنيون 👳','قائد العصابة','أسطح المنازل','رياح المدينة','الدروع 🛡️','مهمة الغروب','الهجوم الكبير','القنّاص الأسطوري 👑'],
  wolves:['ليلة هادئة','الذئب الجائع','ذئبان','عيون في الظلام','الضبع 🐾','ليلة طويلة','قطيع الذئاب','بدر الصحراء','الهجوم الأخير','حارس القطيع 👑'],
@@ -1357,7 +1357,7 @@ function openGame(id,lv){
   $('#owlPop').classList.remove('show','talking');clearAll();curId=id;$('#gTitle').textContent=g.emoji+' '+g.name;$('#game').classList.add('show');
   gameT0=Date.now();$('#buddy').className='buddy';$('#buddy').style.display='';$('#buddy').innerHTML=companionSVG();
   if(LEVELED.has(id)){if(!lv){$('#gTitle').textContent=g.emoji+' '+g.name;return levelPick(id)}curLv=Math.max(1,Math.min(LVN,lv));$('#gTitle').textContent=`${g.emoji} ${g.name} · م${curLv}`}
-  ({animals,letters,memory,math,flags,logic,science,code,capitals,puzzle,xo,clock,spelling,simon,islamic,count,shapes,order,opposites,truefalse,riddles,emojiq,whoami,mathriddles,matchpairs,arrange,fillblank,race,penalty,coinrun,tower:boxTower,hunt:boxHuntMap,birds:boxBirds,snipe:boxSnipe,wolves:boxWolves,defend:boxDefend,archery:boxArchery,duel:boxDuel,horserace:boxHorseRace,showjump:boxShowJump,falcon:boxFalcon,golf:boxGolf,gems:boxGems,potions:boxPotions,castle:boxCastle,diver:boxDiver,juggle:boxJuggle,flyer:boxFlyer,snake:boxSnake,maze:boxMaze,breakout:boxBreakout,jumper:boxJumper})[id]();
+  ({animals,letters,memory,math,flags,logic,science,code,capitals,puzzle,xo,clock,spelling,simon,islamic,count,shapes,order,opposites,truefalse,riddles,emojiq,whoami,mathriddles,matchpairs,arrange,fillblank,race,penalty,coinrun,tower:boxTower,hunt:boxHunt3D,birds:boxBirds,snipe:boxSnipe,wolves:boxWolves,defend:boxDefend,archery:boxArchery,duel:boxDuel,horserace:boxHorseRace,showjump:boxShowJump,falcon:boxFalcon,golf:boxGolf,gems:boxGems,potions:boxPotions,castle:boxCastle,diver:boxDiver,juggle:boxJuggle,flyer:boxFlyer,snake:boxSnake,maze:boxMaze,breakout:boxBreakout,jumper:boxJumper})[id]();
   renderVs();
 }
 $('#gBack').onclick=()=>{clearAll();vsStop();const vb=$('#vsBar');if(vb)vb.remove();$('#game').classList.remove('show')};
@@ -3703,6 +3703,10 @@ function boxHuntMap(){
   window._map={get hu(){return hu},AN,get mode(){return mode},get cand(){return cand},startEnc,get bag(){return bag},walk(x,y){hu.tx=x;hu.ty=y},get tleft(){return tleft},set tleft(v){tleft=v}};
   stat('🗺️',0);requestAnimationFrame(loop)}
 
+// 3D hunt: each level is one of 5 maps, played in hunt3d.html; the result comes back here
+function boxHunt3D(){const r=sessionStorage.getItem('bw_3dres');if(r){sessionStorage.removeItem('bw_3dres');try{const o=JSON.parse(r);if(o.id===curId&&o.lv===curLv){result(o.s,3,o.msg);return}}catch(e){}}
+  area.innerHTML='<div class="q" style="text-align:center;padding:40px 10px">🏜️ جاري فتح رحلة الصيد ثلاثية الأبعاد...</div>';setTimeout(()=>{location.href='hunt3d.html?lv='+curLv},250)}
+
 function boxQuiz(list,mk){const ans=list.map(x=>x[1]);quiz2(shuffle(list).slice(0,8).map(([q,a])=>mk(q,a,shuffle(ans.filter(x=>x!==a)).slice(0,3))),{hearts:3})}
 function riddles(){boxSpace()}
 // ---------- Space guardian: shooter with waves, power-ups and bosses
@@ -4555,7 +4559,7 @@ async function openAdmin(){
 $('#admBack').onclick=()=>{hide('adm');history.replaceState(null,'',location.pathname)};
 $('#admRef').onclick=()=>openAdmin();
 // ---- Auto-update: reload when a newer version is published
-const APP_VERSION='2026.12.11-91';
+const APP_VERSION='2026.12.11-92';
 (async()=>{try{if(!/^https?:/.test(location.protocol))return;const r=await fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text(),m=t.match(/const APP_VERSION='([^']+)'/);
   if(m&&m[1]!==APP_VERSION&&sessionStorage.getItem('bw_upd')!==m[1]){sessionStorage.setItem('bw_upd',m[1]);location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash)}}catch(e){}})();
 // ---- Friends: invite codes, preset voice messages, challenges, leaderboard
@@ -4826,6 +4830,7 @@ render();
   if(user){try{profile=await B.load(user.uid);profile.kids=profile.kids||[];profile.owned=profile.owned||[]}catch(e){profile={owned:[],kids:[]}}
     if(!activeKid())kidId=profile.kids[0]?profile.kids[0].id:null}
   setKid(kidId);setView(view);giveWelcome();startWatch();ensureSocial();if(location.hash==='#admin'&&isAdmin())openAdmin();
+  try{const qp=new URLSearchParams(location.search),rs=qp.get('res');if(rs&&GAMES.some(g=>g.id===rs)){const lv=+qp.get('lv')||1;sessionStorage.setItem('bw_3dres',JSON.stringify({id:rs,lv,s:Math.max(0,Math.min(3,+qp.get('s')||0)),msg:qp.get('msg')||''}));history.replaceState(null,'',location.pathname);greeted=true;setTimeout(()=>openGame(rs,lv),300)}}catch(e){}
   try{const qp=new URLSearchParams(location.search),pg=qp.get('play');if(pg&&GAMES.some(g=>g.id===pg)){if(qp.get('from')==='world')sessionStorage.setItem('bw_from_world',pg);history.replaceState(null,'',location.pathname);greeted=true;setTimeout(()=>openGame(pg),300)}}catch(e){}
   setTimeout(()=>{if(!greeted)greet(false)},900);
 })();
