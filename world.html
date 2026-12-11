@@ -13,7 +13,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#7DD3FC;font-family:Ta
 #knob{width:56px;height:56px;border-radius:50%;background:#fff;box-shadow:0 3px 10px rgba(0,0,0,.3);position:absolute;left:36px;top:36px}
 #jump{position:fixed;right:22px;bottom:calc(34px + env(safe-area-inset-bottom));width:92px;height:92px;border-radius:50%;border:0;z-index:6;font:900 20px Tajawal,system-ui;color:#fff;background:radial-gradient(circle at 35% 30%,#FDBA74,#EA580C);box-shadow:0 6px 0 #9A3412,0 10px 20px rgba(0,0,0,.3)}
 #jump:active{transform:translateY(4px);box-shadow:0 2px 0 #9A3412}
-#emo{position:fixed;right:10px;bottom:calc(140px + env(safe-area-inset-bottom));z-index:6;display:flex;flex-direction:column;gap:6px}
+#tip{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:5;background:rgba(15,23,42,.5);color:#fff;border-radius:16px;padding:7px 13px;font-weight:800;font-size:13px;white-space:nowrap;pointer-events:none;transition:opacity .6s}
+#emo{position:fixed;right:10px;bottom:calc(70px + env(safe-area-inset-bottom));z-index:6;display:flex;flex-direction:column;gap:6px}
 #emo button{border:0;border-radius:14px;background:rgba(15,23,42,.55);color:#fff;font:800 13px Tajawal,system-ui;padding:7px 10px}
 #talk{position:fixed;top:calc(56px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);max-width:86vw;z-index:5;background:#fff;color:#1F2937;border-radius:18px;padding:9px 13px;font-weight:700;font-size:14px;box-shadow:0 6px 18px rgba(0,0,0,.25);display:none;text-align:center;line-height:1.6}
 #talk b{color:#EA580C}
@@ -36,7 +37,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#7DD3FC;font-family:Ta
 <canvas id="c"></canvas>
 <div class="hud"><a class="pill" href="index.html">↩️</a><span class="pill" id="map"></span><span class="pill" id="coins">🪙 0</span><span class="pill" id="snd">🔊</span></div>
 <div id="talk"></div><div id="big"></div><div id="q"></div>
-<div id="joy"><div id="knob"></div></div><button id="jump">قفز</button>
+<div id="tip">👆 اسحب إصبعك لتتحرك · المس الشاشة لتقفز</div>
 <div id="emo"><button data-e="هيا 👋">👋 هيا</button><button data-e="انتظرني ✋">✋ انتظر</button><button data-e="هنا! 📍">📍 هنا</button><button data-e="أحسنت 👏">👏 أحسنت</button></div>
 <div class="ov" id="start"><h1>🏴‍☠️ جزيرة القراصنة</h1><div class="row" id="maps"></div><p id="mdesc"></p>
  <div>🎨 لون شخصيتك</div><div class="row" id="cols"></div><div>🎩 القبعة</div><div class="row" id="hats"></div><button class="go" id="go">▶️ ابدأ</button></div>
@@ -181,15 +182,17 @@ $('#hats').innerHTML=HATS.map(([k,n])=>`<button class="hat ${k===AV.h?'on':''}" 
 document.querySelectorAll('.sw').forEach(b=>b.onclick=()=>{AV.c=+b.dataset.c;document.querySelectorAll('.sw').forEach(x=>x.classList.toggle('on',x===b));mkPlayer()});
 document.querySelectorAll('.hat').forEach(b=>b.onclick=()=>{AV.h=b.dataset.h;document.querySelectorAll('.hat').forEach(x=>x.classList.toggle('on',x===b));mkPlayer()});
 function mkPlayer(){const old=P;P=bean(COLS[AV.c],AV.h,'أنت ⭐');P.userData.nm.visible=false;if(old){P.position.copy(old.position);P.rotation.y=old.rotation.y;S.remove(old)}else{P.position.set(0,0,6);P.rotation.y=Math.PI}S.add(P)}mkPlayer();
-const INTRO=['أهلًا! أنا <b>مرجان</b> 🤖 صديقك في المغامرة. اجمع العملات 🪙 واقفز بزر <b>قفز</b>، وسأساعدك عند الجسر!','وصلنا إلى <b>الغابة</b> 🌴 انتبه للمطارق المتأرجحة، والبلاط الملوّن يسقط بعد أن تقف عليه!','الكهف مظلم 🔥 اتبع المشاعل. سنحتاج أن نقف معًا على <b>لوحين</b> لنفتح الباب!','نحن على <b>السفينة</b> ⛵ البراميل تتدحرج نحونا… اقفز فوقها أو تفادَها!','<b>القلعة</b> 🏰 آخر تحدٍّ! انتبه للدوائر الحمراء، قذيفة المدفع ستسقط هناك 💣'];
+const INTRO=['أهلًا! أنا <b>مرجان</b> 🤖 صديقك في المغامرة. اجمع العملات 🪙 واسحب إصبعك لتمشي، والمس الشاشة لتقفز، وسأساعدك عند الجسر!','وصلنا إلى <b>الغابة</b> 🌴 انتبه للمطارق المتأرجحة، والبلاط الملوّن يسقط بعد أن تقف عليه!','الكهف مظلم 🔥 اتبع المشاعل. سنحتاج أن نقف معًا على <b>لوحين</b> لنفتح الباب!','نحن على <b>السفينة</b> ⛵ البراميل تتدحرج نحونا… اقفز فوقها أو تفادَها!','<b>القلعة</b> 🏰 آخر تحدٍّ! انتبه للدوائر الحمراء، قذيفة المدفع ستسقط هناك 💣'];
 let state='menu',t0=0;$('#go').onclick=()=>{LS.set('bw_avatar',AV);$('#start').style.display='none';state='play';t0=T;ac();say(INTRO[MI],6)};
 document.querySelectorAll('#emo button').forEach(b=>b.onclick=()=>{bubble(P,b.dataset.e);tone(700,.08);setTimeout(()=>bubble(PAL,{'هيا 👋':'قادم! 🏃','انتظرني ✋':'أنا بانتظارك ✋','هنا! 📍':'رأيتك! 👀','أحسنت 👏':'شكرًا 😊'}[b.dataset.e]),700)});
-// ---------- input
-let jx=0,jz=0,jId=null,yaw=Math.PI,pitch=.52,dId=null,dX=0,dY=0,jumpQ=0,lastMove=0;const joy=$('#joy'),knob=$('#knob');
-function jm(e){const r=joy.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;let dx=e.clientX-cx,dy=e.clientY-cy;const L=Math.hypot(dx,dy),Mx=r.width/2-16;if(L>Mx){dx*=Mx/L;dy*=Mx/L}knob.style.transform=`translate(${dx}px,${dy}px)`;jx=dx/Mx;jz=dy/Mx}
-joy.addEventListener('pointerdown',e=>{jId=e.pointerId;joy.setPointerCapture(jId);jm(e);e.stopPropagation()});joy.addEventListener('pointermove',e=>{if(e.pointerId===jId)jm(e)});const je=e=>{if(e.pointerId!==jId)return;jId=null;jx=jz=0;knob.style.transform=''};joy.addEventListener('pointerup',je);joy.addEventListener('pointercancel',je);
-$('#jump').addEventListener('pointerdown',e=>{e.stopPropagation();jumpQ=.15});
-cv.addEventListener('pointerdown',e=>{dId=e.pointerId;dX=e.clientX;dY=e.clientY;cv.setPointerCapture(dId)});cv.addEventListener('pointermove',e=>{if(e.pointerId!==dId)return;yaw-=(e.clientX-dX)*.008;pitch=Math.max(.15,Math.min(1.05,pitch+(e.clientY-dY)*.004));dX=e.clientX;dY=e.clientY});cv.addEventListener('pointerup',e=>{if(e.pointerId===dId)dId=null});
+// ---------- input: finger drag to move, tap (or second finger / quick flick up) to jump
+let jx=0,jz=0,yaw=Math.PI,pitch=.52,jumpQ=0,lastMove=0,mvId=null,ax0=0,ay0=0,td=0,moved=0,ly=0,lt=0,flicked=false,usedTouch=false;const RJ=55;
+cv.addEventListener('pointerdown',e=>{if(state!=='play')return;try{cv.setPointerCapture(e.pointerId)}catch(_){}if(mvId===null){mvId=e.pointerId;ax0=e.clientX;ay0=e.clientY;td=performance.now();moved=0;ly=e.clientY;lt=td;flicked=false;jx=jz=0}else jumpQ=.15});
+cv.addEventListener('pointermove',e=>{if(e.pointerId!==mvId)return;const now=performance.now();let dx=e.clientX-ax0,dy=e.clientY-ay0,L=Math.hypot(dx,dy);moved=Math.max(moved,L);
+  const vy=(e.clientY-ly)/Math.max(1,now-lt);if(vy<-1.8&&!flicked){jumpQ=.15;flicked=true}if(vy>0)flicked=false;ly=e.clientY;lt=now;
+  if(L>RJ*1.3){const k=(L-RJ*1.3)/L;ax0+=dx*k;ay0+=dy*k;dx=e.clientX-ax0;dy=e.clientY-ay0;L=Math.hypot(dx,dy)}
+  if(L>8){const m=Math.min(1,L/RJ);jx=dx/L*m;jz=dy/L*m}else jx=jz=0;if(!usedTouch&&L>20){usedTouch=true;setTimeout(()=>$('#tip').style.opacity=0,2500)}});
+const pe=e=>{if(e.pointerId!==mvId)return;if(performance.now()-td<230&&moved<14)jumpQ=.15;mvId=null;jx=jz=0};cv.addEventListener('pointerup',pe);cv.addEventListener('pointercancel',pe);
 const keys={};addEventListener('keydown',e=>{keys[e.key]=1;if(e.key===' ')jumpQ=.15});addEventListener('keyup',e=>keys[e.key]=0);
 // ---------- physics
 const RAD=.45,HGT=1.9;
@@ -258,7 +261,7 @@ function frame(now){const dt=Math.min(.033,(now-last)/1000);last=now;T+=dt;
   if(finished){const c=QSEG.chest;c.lid.rotation.x+=(-1.9-c.lid.rotation.x)*Math.min(1,dt*3);c.gl.intensity=6}
   for(let i=FX.length-1;i>=0;i--){const f=FX[i];f.v.y-=12*dt;f.m.position.addScaledVector(f.v,dt);f.l-=dt;f.m.material.opacity=Math.max(0,f.l*1.4);if(f.l<=0){S.remove(f.m);FX.splice(i,1)}}
   if(Math.floor(T*12)%2===0)waves(T);water.position.z=P.position.z-60;
-  if(state==='play'&&T-lastMove<.1&&dId===null){let dr=P.rotation.y-yaw;while(dr>Math.PI)dr-=Math.PI*2;while(dr<-Math.PI)dr+=Math.PI*2;yaw+=dr*Math.min(1,dt*.9)}
+  if(state==='play'&&T-lastMove<.1){let dr=P.rotation.y-yaw;while(dr>Math.PI)dr-=Math.PI*2;while(dr<-Math.PI)dr+=Math.PI*2;yaw+=dr*Math.min(1,dt*1.6)}
   const cd=12.5,ch=3+pitch*7;v3.set(P.position.x-Math.sin(yaw)*cd,P.position.y+ch,P.position.z-Math.cos(yaw)*cd);if(v3.y<.2)v3.y=.2;cam.position.lerp(v3,Math.min(1,dt*6));cam.lookAt(P.position.x,P.position.y+1.5,P.position.z);
   sun.position.set(P.position.x+30,60,P.position.z+20);sun.target.position.copy(P.position);
   if(talkT>0){talkT-=dt;if(talkT<=0)$('#talk').style.display='none'}if(bigT>0){bigT-=dt;if(bigT<=0)$('#big').style.opacity=0}
