@@ -18,6 +18,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:#E9C891;font-family:Ta
 #sneak.on{background:#16A34A}
 #hawk{right:96px;bottom:calc(112px + env(safe-area-inset-bottom));background:rgba(15,23,42,.6)}
 #hawk[disabled]{opacity:.5}
+#fireb{right:16px;bottom:calc(34px + env(safe-area-inset-bottom));width:96px;height:96px;border-radius:50%;padding:0;font-size:17px;background:radial-gradient(circle at 35% 30%,#F87171,#B91C1C);border:4px solid #FECACA;display:none;line-height:1.2}
+#fireb:active{transform:scale(.92)}
+#scopeb{right:22px;bottom:calc(144px + env(safe-area-inset-bottom));background:rgba(15,23,42,.65);display:none}#scopeb.on{background:#16A34A}
 #exitAim{left:14px;bottom:calc(30px + env(safe-area-inset-bottom));background:rgba(15,23,42,.65);display:none}
 @keyframes pulse{50%{transform:scale(1.07)}}
 #talk{position:fixed;top:calc(96px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);max-width:86vw;z-index:5;background:#fff;color:#1F2937;border-radius:18px;padding:9px 13px;font-weight:700;font-size:14px;box-shadow:0 6px 18px rgba(0,0,0,.25);display:none;text-align:center;line-height:1.6}
@@ -64,8 +67,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#E9C891;font-family:Ta
 <canvas id="mm" width="184" height="184"></canvas>
 <div id="talk"></div><div id="msg"></div>
 <div id="scope"></div><div id="cross"></div><div id="breath">🫁 احبس نفسك ليثبت المنظار<i><b></b></i></div><div id="ammo"></div>
-<div id="joy" style="display:none"><div id="knob"></div></div><div id="ftip" style="position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:5;background:rgba(15,23,42,.55);color:#fff;border-radius:16px;padding:7px 13px;font-weight:800;font-size:13px;white-space:nowrap;pointer-events:none;transition:opacity .6s">👆 اسحب إصبعك في أي مكان لتمشي · اسحب بعيدًا لتركض 🏃</div>
-<button class="btn" id="sneak">🧎 تسلّل</button><button class="btn" id="hawk">🦅 الصقر</button><button class="btn" id="aim">🎯 صوّب</button><button class="btn" id="exitAim">↩️ رجوع</button>
+<div id="joy" hidden style="display:none!important"><div id="knob"></div></div><div id="ftip" style="position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:5;background:rgba(15,23,42,.55);color:#fff;border-radius:16px;padding:7px 13px;font-weight:800;font-size:13px;white-space:nowrap;pointer-events:none;transition:opacity .6s">👆 اسحب إصبعك في أي مكان لتمشي · اسحب بعيدًا لتركض 🏃</div>
+<button class="btn" id="sneak">🧎 تسلّل</button><button class="btn" id="hawk">🦅 الصقر</button><button class="btn" id="aim">🎯 صوّب</button><button class="btn" id="exitAim">↩️ رجوع</button><button class="btn" id="fireb">🔥<br>أطلق</button><button class="btn" id="scopeb">🔭 منظار</button>
 <button class="btn" id="carb" style="display:none">🚗 اركب</button><span class="pill" id="spd" style="position:fixed;left:14px;bottom:calc(110px + env(safe-area-inset-bottom));z-index:5;display:none;font-size:16px"></span>
 <div id="lobby" class="ovl"><div class="lt">صيد البرّ</div><div class="lmap" id="lbmap"></div><div class="coins">🪙 <span class="cn"></span></div>
  <div class="lsel"><div>👤 الشخصية: <b id="lbch"></b></div><div>🚗 السيارة: <b id="lbcar"></b></div></div>
@@ -283,20 +286,22 @@ $('#sneak').onclick=()=>{crouch=!crouch;$('#sneak').classList.toggle('on',crouch
 let aYaw=0,aPitch=0,scoped=false,hold=0,holdT=null,aDown=null,mag=5,bolt=0,rel=0,kick=0,slow=1,bullets=[],flashT=0;
 const keys={};addEventListener('keydown',e=>keys[e.key]=1);addEventListener('keyup',e=>keys[e.key]=0);
 cv.addEventListener('pointerdown',e=>{if(state!=='play')return;cv.setPointerCapture(e.pointerId);if(mode==='walk'||mode==='drive'){if(dId!==null)return;dId=e.pointerId;dX=e.clientX;dY=e.clientY;return}
-  aDown={id:e.pointerId,x:e.clientX,y:e.clientY,t:performance.now(),mv:0};clearTimeout(holdT);holdT=setTimeout(()=>{if(aDown&&!scoped){scoped=true;hold=0}},170)});
+  aDown={id:e.pointerId,x:e.clientX,y:e.clientY,t:performance.now(),mv:0}});
 cv.addEventListener('pointermove',e=>{if(mode==='walk'||mode==='drive'){if(e.pointerId!==dId)return;let dx=e.clientX-dX,dy=e.clientY-dY,L=Math.hypot(dx,dy);const RJ=60;if(L>RJ*1.4){const k=(L-RJ*1.4)/L;dX+=dx*k;dY+=dy*k;dx=e.clientX-dX;dy=e.clientY-dY;L=Math.hypot(dx,dy)}if(L>8){const m=Math.min(1,L/RJ);jx=dx/L*m;jz=dy/L*m}else jx=jz=0;if(L>25){const t=$('#ftip');if(t)t.style.opacity=0}return}
-  if(!aDown||e.pointerId!==aDown.id)return;const dx=e.clientX-aDown.x,dy=e.clientY-aDown.y;aDown.mv+=Math.hypot(dx,dy);if(!scoped&&aDown.mv>12){scoped=true;hold=0}const k=scoped?.0011:.004;aYaw-=dx*k;aPitch=Math.max(-.5,Math.min(.4,aPitch-dy*k));if(Math.hypot(dx,dy)>4)hold=Math.min(hold,.35);aDown.x=e.clientX;aDown.y=e.clientY});
-cv.addEventListener('pointerup',e=>{if(mode==='walk'||mode==='drive'){if(e.pointerId===dId){dId=null;jx=jz=0}return}clearTimeout(holdT);if(!aDown)return;const wasScoped=scoped;aDown=null;fire(wasScoped);if(!wasScoped)return;setTimeout(()=>{if(!aDown&&!bullets.some(b=>b.sc))scoped=false},500)});
+  if(!aDown||e.pointerId!==aDown.id)return;const dx=e.clientX-aDown.x,dy=e.clientY-aDown.y;aDown.mv+=Math.hypot(dx,dy);const k=scoped?.0011:.004;aYaw-=dx*k;aPitch=Math.max(-.5,Math.min(.4,aPitch-dy*k));if(Math.hypot(dx,dy)>4)hold=Math.min(hold,.35);aDown.x=e.clientX;aDown.y=e.clientY});
+cv.addEventListener('pointerup',e=>{if(mode==='walk'||mode==='drive'){if(e.pointerId===dId){dId=null;jx=jz=0}return}if(aDown&&e.pointerId===aDown.id)aDown=null});
 // aim mode
 let hawkCD=0,hawkTarget=null,hawkT=0;
 $('#hawk').onclick=()=>{if(hawkCD>0||state!=='play')return;const pr=ANIMS.filter(a=>a.st==='live'&&!a.sp.friend).sort((a,b)=>dist(a)-dist(b));if(!pr.length)return;hawkTarget=pr[0];hawkT=9;hawkCD=25;SND.hawk();say(`شاهين وجد <b>${NM[hawkTarget.type]}</b>! انظر أين يحوم فوقه 👀`,4)};
 const dist=a=>Math.hypot(a.g.position.x-P.position.x,a.g.position.z-P.position.z);
 let cand=null;
-$('#aim').onclick=()=>{if(!cand)return;mode='aim';FPR.visible=true;P.visible=false;$('#cross').style.display='block';$('#exitAim').style.display='block';$('#joy').style.display='none';['#sneak','#hawk','#aim'].forEach(s=>$(s).style.display='none');
+$('#aim').onclick=()=>{if(!cand)return;mode='aim';FPR.visible=true;P.visible=false;$('#cross').style.display='block';$('#exitAim').style.display='block';$('#fireb').style.display='block';$('#scopeb').style.display='block';$('#ftip').style.opacity=0;$('#scopeb').classList.remove('on');$('#scopeb').textContent='🔭 منظار';['#sneak','#hawk','#aim'].forEach(s=>$(s).style.display='none');
   const p=cand.g.position,eye=P.position.clone().add(new THREE.Vector3(0,crouch?1.3:2.1,0));aYaw=Math.atan2(p.x-eye.x,p.z-eye.z);aPitch=Math.atan2(p.y+cand.sp.h-eye.y,Math.hypot(p.x-eye.x,p.z-eye.z));
-  say(cand.alert>.35?'انتبه! الطريدة شعرت بك ⚠️ صوّب بسرعة':'المس للإطلاق السريع، أو اضغط مطوّلًا للمنظار 🔭 ثم ارفع إصبعك',3.5)};
-function exitAim(){mode='walk';scoped=false;FPR.visible=false;P.visible=true;$('#cross').style.display='none';$('#scope').style.display='none';$('#breath').style.display='none';$('#exitAim').style.display='none';['#sneak','#hawk'].forEach(s=>$(s).style.display='');yaw=aYaw}
+  say(cand.alert>.35?'انتبه! الطريدة شعرت بك ⚠️ صوّب بسرعة':'اسحب إصبعك على الشاشة لتصوّب 👆 واضغط 🔭 للمنظار، ثم 🔥 أطلق',3.5)};
+function exitAim(){mode='walk';scoped=false;FPR.visible=false;P.visible=true;$('#cross').style.display='none';$('#scope').style.display='none';$('#breath').style.display='none';$('#exitAim').style.display='none';$('#fireb').style.display='none';$('#scopeb').style.display='none';['#sneak','#hawk'].forEach(s=>$(s).style.display='');yaw=aYaw}
 $('#exitAim').onclick=exitAim;
+$('#fireb').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();fire(scoped)});
+$('#scopeb').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();scoped=!scoped;hold=0;$('#scopeb').classList.toggle('on',scoped);$('#scopeb').textContent=scoped?'🔭 إلغاء':'🔭 منظار'});
 const ray=new THREE.Raycaster(),tmp=new THREE.Vector3();
 function aimDir(spread){const sw=scoped?swayOff():[0,0],y=aYaw+sw[0]+(spread?(Math.random()-.5)*spread:0),p=aPitch+sw[1]+(spread?(Math.random()-.5)*spread:0);return new THREE.Vector3(Math.sin(y)*Math.cos(p),Math.sin(p),Math.cos(y)*Math.cos(p))}
 let T=0;function swayOff(){const b=hold<1.1?1-hold/1.1*.88:hold<4?.12:Math.min(1.3,.12+(hold-4)*.5),a=b*(1+F*.6)*.012*CH.steady;return [(Math.sin(T*1.6)+.5*Math.sin(T*4.1))*a,(Math.cos(T*1.25)+.5*Math.sin(T*3.3))*a*.8]}
