@@ -54,7 +54,7 @@ function bird(body,belly,wingC,s=1){const g=new THREE.Group(),inner=new THREE.Gr
   const tuft=new THREE.Mesh(new THREE.ConeGeometry(.1,.4,6),bm);tuft.position.set(0,.95,.45);tuft.rotation.x=-.4;inner.add(tuft);
   const tail=new THREE.Group();tail.position.set(0,.05,-.7);inner.add(tail);[-.35,0,.35].forEach(a=>{const f=new THREE.Mesh(new THREE.BoxGeometry(.22,.06,.7),MAT(wingC));f.position.z=-.3;f.rotation.y=a;f.rotation.x=.25;tail.add(f)});
   const wing=s2=>{const p=new THREE.Group();p.position.set(s2*.5,.15,0);const w=new THREE.Mesh(new THREE.BoxGeometry(1.1,.08,.75),MAT(wingC,{roughness:.5}));w.position.x=s2*.55;p.add(w);const t=new THREE.Mesh(new THREE.BoxGeometry(.6,.06,.5),MAT(body));t.position.set(s2*1.25,0,-.1);p.add(t);inner.add(p);return p};
-  const L=wing(-1),Rw=wing(1);g.scale.setScalar(s);g.traverse(m=>{if(m.isMesh)m.castShadow=true});g.userData={inner,L,R:Rw,tail,fl:0};return g}
+  const L=wing(-1),Rw=wing(1);inner.rotation.y=Math.PI;g.rotation.order='YXZ';g.scale.setScalar(s);g.traverse(m=>{if(m.isMesh)m.castShadow=true});g.userData={inner,L,R:Rw,tail,fl:0};return g}
 const B=bird(0xEF4444,0xFDE68A,0xDC2626);S.add(B);
 const PAL=bird(0x3B82F6,0xE0F2FE,0x1D4ED8,.55);S.add(PAL);
 function flapAnim(o,dt,speed,amp=1){const u=o.userData;u.fl+=dt*speed;const a=Math.sin(u.fl)*.9*amp;u.L.rotation.z=a;u.R.rotation.z=-a}
@@ -140,7 +140,7 @@ if(LV===3){const chicks=[],RAD=85;const sea=new THREE.Mesh(new THREE.PlaneGeomet
   MAP.intro='أنا <b>زرقاء</b> 🐦 الفراخ ضاعت على قمم الجزر (الأعمدة الصفراء)! اسحب لتطير، والمس لترتفع، وأوصل كل فرخ إلى العش 🪺 فوق الشجرة الكبيرة.';
   MAP.step=dt=>{tleft-=dt;if(tleft<=0){tleft=0;end(score>=3)}let tx=fx,ty=fy;if(keys.ArrowLeft)tx=-1;if(keys.ArrowRight)tx=1;if(keys.ArrowUp)ty=-1;if(keys.ArrowDown)ty=1;
     heading-=tx*2.5*dt;const fw=Math.max(.35,Math.min(1,.65-ty*.5)),sp=12*fw;if(tapQ){tapQ=0;vy=7;SND.flap()}vy-=7*dt;vy=Math.max(vy,-3.2);
-    B.position.x+=Math.sin(heading)*sp*dt;B.position.z+=Math.cos(heading)*sp*dt;B.position.y+=vy*dt;B.rotation.y=heading;B.rotation.z=tx*.5;B.rotation.x=-vy*.05;flapAnim(B,dt,vy>0?22:10,vy>0?1:.6);
+    B.position.x+=Math.sin(heading)*sp*dt;B.position.z+=Math.cos(heading)*sp*dt;B.position.y+=vy*dt;B.rotation.y=heading+Math.PI;B.rotation.z=-tx*.5;B.rotation.x=vy*.05;flapAnim(B,dt,vy>0?22:10,vy>0?1:.6);
     const r=Math.hypot(B.position.x,B.position.z);if(r>RAD+15){heading+=Math.PI*.9*dt*3;say('↩️ لا تبتعد كثيرًا!',1.5)}
     if(B.position.y<.5){B.position.y=.5;vy=5;hurt('💦 لمست الماء!')}if(B.position.y>42)B.position.y=42,vy=Math.min(vy,0);
     for(const p of peaks){const d=Math.hypot(B.position.x-p.x,B.position.z-p.z);if(d<4.2&&B.position.y<p.h-.2){const k=(4.4-d)/Math.max(d,.1);B.position.x+=(B.position.x-p.x)*k;B.position.z+=(B.position.z-p.z)*k;hurt('💥 اصطدمت بالصخرة!')}}
