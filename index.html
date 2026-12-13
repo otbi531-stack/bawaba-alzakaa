@@ -9,9 +9,9 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="بوابة الذكاء">
+<meta name="apple-mobile-web-app-title" content="Box Pro">
 <meta name="description" content="ألعاب تعليمية عربية ممتعة من 6 إلى 14 سنة: حروف، حساب، ألغاز، علوم وبرمجة.">
-<title>بوابة الذكاء — ألعاب تعليمية عربية</title>
+<title>بوكس برو Box Pro — ألعاب ثلاثية الأبعاد للأطفال</title>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#EAF6FF;--ink:#13285C;--muted:#5A6B92;--pri:#1F5BD6;--pri-d:#123C9C;--sun:#FFC72C;--sun-d:#D99A00;--pink:#FF5FA2;--green:#3CCB6E;--green-d:#239A4E;--coral:#FF6B6B;--purple:#8B5CF6;--line:#D5E8FA}
@@ -503,7 +503,7 @@ body.kidon .clouds{display:none}.clouds{transform:scaleY(.5);transform-origin:bo
 <body>
 
 <header><div class="wrap nav">
-  <div class="brand"><div class="logo">💡</div>بوابة الذكاء</div>
+  <div class="brand"><div class="logo">📦</div>بوكس برو <span style="font-size:.7em;opacity:.85;margin-inline-start:4px">Box Pro</span></div>
   <div class="hright"><button class="hbtn snd" id="sndBtn" aria-label="الصوت">🔊</button><button class="mystars" id="kidChip">⭐ 0</button><button class="hbtn" id="acctBtn">👤 دخول</button></div>
 </div></header>
 
@@ -512,7 +512,7 @@ body.kidon .clouds{display:none}.clouds{transform:scaleY(.5);transform-origin:bo
   <div class="hero">
     <div>
       <h1>العب، تعلّم،<br><span>واجمع</span> <em>النجوم!</em> ⭐</h1>
-      <p>ألعاب تعليمية عربية ممتعة من 6 إلى 14 سنة. 10 ألعاب ثلاثية الأبعاد 🎮 لكل لعبة 3 خرائط بطريقة لعب مختلفة! «الطائر الشجاع» مجانية 🎉 وكل لعبة أخرى بـ 5 ريالات أو 50 ⭐</p>
+      <p>ألعاب تعليمية عربية ممتعة من 6 إلى 14 سنة. 9 ألعاب ثلاثية الأبعاد 🎮 لكل لعبة 3 خرائط بطريقة لعب مختلفة! «الطائر الشجاع» مجانية 🎉 وكل لعبة أخرى بـ 5 ريالات أو 50 ⭐</p>
       <div class="cta">
         <button class="btn pri" data-scroll="games">🎮 العب مجانًا الآن</button>
         <button class="btn ghost" data-scroll="how">كيف يعمل؟</button>
@@ -566,7 +566,7 @@ body.kidon .clouds{display:none}.clouds{transform:scaleY(.5);transform-origin:bo
 </div>
 </main>
 
-<footer><div class="footbtns"><button id="shareBtn">📤 شارك الموقع مع أصدقائك</button><button id="instBtn">📲 ثبّت التطبيق</button></div>بوابة الذكاء © 2026 — ألعاب تعليمية عربية<br><small style="opacity:.6" id="footVer"></small></footer>
+<footer><div class="footbtns"><button id="shareBtn">📤 شارك الموقع مع أصدقائك</button><button id="instBtn">📲 ثبّت التطبيق</button></div>بوكس برو Box Pro © 2026 — ألعاب تعليمية عربية<br><small style="opacity:.6" id="footVer"></small></footer>
 
 <!-- Friends panel -->
 <div class="game" id="frPanel">
@@ -591,7 +591,7 @@ body.kidon .clouds{display:none}.clouds{transform:scaleY(.5);transform-origin:bo
 <div class="ov" id="instOv"><div class="modal" style="text-align:center">
   <button class="x" id="instClose">✕</button>
   <div style="width:90px;margin:0 auto" id="instOwl"></div>
-  <h3>📲 ثبّت بوابة الذكاء على جوالك</h3>
+  <h3>📲 ثبّت بوكس برو على جوالك</h3>
   <div class="note" id="instBody" style="text-align:right;line-height:2"></div>
 </div></div>
 
@@ -4267,7 +4267,7 @@ function penalty(){
     if(Math.random()<.12*excite)flash.push({x:Math.random()*W,y:H*.07+Math.random()*H*.27,l:1});flash.forEach(f=>{c.fillStyle=`rgba(255,255,255,${f.l})`;c.beginPath();c.arc(f.x,f.y,2.5+f.l*2,0,7);c.fill();f.l-=.12});flash=flash.filter(f=>f.l>0);
     // LED boards
     const by=H*.36;c.fillStyle='#0b0f24';c.fillRect(0,by,W,H*.035);const off=(ts/25)%240;c.font=`bold ${H*.022}px Tajawal,sans-serif`;c.textAlign='left';
-    for(let x=-off;x<W;x+=240){c.fillStyle='#FFC72C';c.fillText('⭐ بوابة الذكاء',x+10,by+H*.026);c.fillStyle='#4FC3FF';c.fillText('العب وتعلّم ⚽',x+130,by+H*.026)}
+    for(let x=-off;x<W;x+=240){c.fillStyle='#FFC72C';c.fillText('⭐ بوكس برو',x+10,by+H*.026);c.fillStyle='#4FC3FF';c.fillText('العب وتعلّم ⚽',x+130,by+H*.026)}
     // pitch
     const py=by+H*.035;for(let i=0;i<9;i++){const y0=py+(H-py)*Math.pow(i/9,1.4),y1=py+(H-py)*Math.pow((i+1)/9,1.4);c.fillStyle=i%2?'#2e9e46':'#35ad4f';c.fillRect(0,y0,W,y1-y0+1)}
     c.strokeStyle='rgba(255,255,255,.85)';c.lineWidth=2;c.beginPath();c.moveTo(W*.02,GB+2);c.lineTo(W*.98,GB+2);c.moveTo(W*.08,GB+2);c.lineTo(-W*.05,H*.78);c.moveTo(W*.92,GB+2);c.lineTo(W*1.05,H*.78);c.moveTo(-W*.05,H*.78);c.lineTo(W*1.05,H*.78);c.stroke();
@@ -4538,7 +4538,7 @@ async function openAdmin(){
 $('#admBack').onclick=()=>{hide('adm');history.replaceState(null,'',location.pathname)};
 $('#admRef').onclick=()=>openAdmin();
 // ---- Auto-update: reload when a newer version is published
-const APP_VERSION='2026.12.13-112';
+const APP_VERSION='2026.12.13-113';
 (async()=>{try{if(!/^https?:/.test(location.protocol))return;const r=await fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text(),m=t.match(/const APP_VERSION='([^']+)'/);
   if(m&&m[1]!==APP_VERSION&&sessionStorage.getItem('bw_upd')!==m[1]){sessionStorage.setItem('bw_upd',m[1]);location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash)}}catch(e){}})();
 // ---- Friends: invite codes, preset voice messages, challenges, leaderboard
@@ -4788,8 +4788,8 @@ function claimGift(){if(giftDay()===today())return;const n=GIFTS[rnd(0,GIFTS.len
   if(k){k.giftDay=today();k.stars+=n;k.earned=(k.earned??k.stars)+n;addWeekXp(n);persist()}else{LS.set('bw_gift_day',today());guestStars+=n;LS.set('bw_guest',guestStars);LS.set('bw_guest_earned',LS.get('bw_guest_earned',0)+n)}
   sync();confetti();SFX.fanfare();popEmoji('🎁',true);toast(`🎁 هدية اليوم: +${n} ⭐`);SFX.say(`هَدِيَّةُ اليَوْم: ${n===1?'نَجْمَةٌ واحِدَة':n===2?'نَجْمَتان':n+' نُجوم'}!`)}
 // ---- Share & install
-function shareSite(){const url=inviteLink(),t='🦉 جرّب «بوابة الذكاء»: ألعاب تعليمية عربية ممتعة، وابدأ بهدية 50 ⭐';
-  if(navigator.share)navigator.share({title:'بوابة الذكاء',text:t,url}).catch(()=>{});else window.open('https://wa.me/?text='+encodeURIComponent(t+'\n'+url),'_blank')}
+function shareSite(){const url=inviteLink(),t='🦉 جرّب «بوكس برو Box Pro»: ألعاب تعليمية عربية ممتعة، وابدأ بهدية 50 ⭐';
+  if(navigator.share)navigator.share({title:'بوكس برو Box Pro',text:t,url}).catch(()=>{});else window.open('https://wa.me/?text='+encodeURIComponent(t+'\n'+url),'_blank')}
 let installEvt=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;const b=$('#instBtn');if(b)b.style.display=''});
 const standalone=()=>window.matchMedia&&matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 function installApp(){if(installEvt){installEvt.prompt();installEvt.userChoice.finally(()=>{installEvt=null});return}
