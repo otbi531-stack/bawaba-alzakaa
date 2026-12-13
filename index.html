@@ -780,7 +780,7 @@ const GAMES=[
  {id:'bird3d',name:'الطائر الشجاع',emoji:'🐦',age:'all',skill:'رد الفعل والتحكم',box:true,cost:0,desc:'🪽 3 خرائط: جزر السحاب · وادي الرياح · إنقاذ الفراخ',color:'linear-gradient(135deg,#7DD3FC,#0EA5E9)',ready:true,isNew:true},
  {id:'archery3d',name:'رامي السهام',emoji:'🏹',age:'all',skill:'الدقة والتركيز',box:true,cost:50,desc:'🎯 3 خرائط بأهداف واقعية متنوعة',color:'linear-gradient(135deg,#FDE68A,#D97706)',ready:true,isNew:true},
  {id:'party3d',name:'تحدّي الإقصاء',emoji:'🏃',age:'all',skill:'السرعة والتوقيت',box:true,cost:50,desc:'👑 20 لاعبًا وجولات إقصاء: أبواب الحظ والأرض المتساقطة والمطرقة',color:'linear-gradient(135deg,#C4B5FD,#7C3AED)',ready:true,isNew:true},
- {id:'td3d',name:'دفاع البرج',emoji:'🏰',age:'all',skill:'التخطيط والاستراتيجية',box:true,cost:50,desc:'🛡️ ابنِ الأبراج وأوقف جيوش الوحوش الكرتونية',color:'linear-gradient(135deg,#FCD34D,#B45309)',ready:false},
+ {id:'td3d',name:'دفاع البرج',emoji:'🏰',age:'all',skill:'التخطيط والاستراتيجية',box:true,cost:50,desc:'🛡️ ابنِ الأبراج وأوقف جيوش الوحوش الكرتونية',color:'linear-gradient(135deg,#FCD34D,#B45309)',ready:true,isNew:true},
  {id:'hunt',name:'صيد البرّ',emoji:'🦌',age:'all',skill:'الصبر والتصويب',box:true,cost:50,desc:'🏜️ رحلة صيد ثلاثية الأبعاد مع الصقر شاهين',color:'linear-gradient(135deg,#FDE68A,#B45309)',ready:true},
  {id:'kart3d',name:'سباق الكارت',emoji:'🏎️',age:'all',skill:'القيادة والسرعة',box:true,cost:50,desc:'🍌 سيارات صغيرة وصناديق مفاجآت وحلبات مجنونة',color:'linear-gradient(135deg,#67E8F9,#0E7490)',ready:true,isNew:true},{id:'hide3d',name:'الغميضة والتنكّر',emoji:'🙈',age:'all',skill:'الذكاء والملاحظة',box:true,cost:50,desc:'📦 تحوّل إلى أغراض واختبئ، أو ابحث عن المختبئين',color:'linear-gradient(135deg,#FBCFE8,#DB2777)',ready:false},{id:'island3d',name:'جزيرة البناء والنجاة',emoji:'🏝️',age:'all',skill:'الإبداع والتخطيط',box:true,cost:50,desc:'🪓 اجمع الموارد وابنِ بيتك واصمد حتى الصباح',color:'linear-gradient(135deg,#86EFAC,#15803D)',ready:false},{id:'city3d',name:'المدينة المفتوحة',emoji:'🏙️',age:'all',skill:'المسؤولية والتعاون',box:true,cost:50,desc:'🚒 تجوّل وقُد السيارات واعمل إطفائيًا وطبّاخًا وأكثر',color:'linear-gradient(135deg,#93C5FD,#1D4ED8)',ready:false}
 ];
@@ -4538,7 +4538,7 @@ async function openAdmin(){
 $('#admBack').onclick=()=>{hide('adm');history.replaceState(null,'',location.pathname)};
 $('#admRef').onclick=()=>openAdmin();
 // ---- Auto-update: reload when a newer version is published
-const APP_VERSION='2026.12.13-114';
+const APP_VERSION='2026.12.13-115';
 (async()=>{try{if(!/^https?:/.test(location.protocol))return;const r=await fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text(),m=t.match(/const APP_VERSION='([^']+)'/);
   if(m&&m[1]!==APP_VERSION&&sessionStorage.getItem('bw_upd')!==m[1]){sessionStorage.setItem('bw_upd',m[1]);location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash)}}catch(e){}})();
 // ---- Friends: invite codes, preset voice messages, challenges, leaderboard
