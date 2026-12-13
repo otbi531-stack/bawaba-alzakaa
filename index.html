@@ -512,7 +512,7 @@ body.kidon .clouds{display:none}.clouds{transform:scaleY(.5);transform-origin:bo
   <div class="hero">
     <div>
       <h1>العب، تعلّم،<br><span>واجمع</span> <em>النجوم!</em> ⭐</h1>
-      <p>ألعاب تعليمية عربية ممتعة من 6 إلى 14 سنة. 6 ألعاب ثلاثية الأبعاد 🎮 لكل لعبة 3 خرائط بطريقة لعب مختلفة! «الطائر الشجاع» مجانية 🎉 وكل لعبة أخرى بـ 5 ريالات أو 50 ⭐</p>
+      <p>ألعاب تعليمية عربية ممتعة من 6 إلى 14 سنة. 10 ألعاب ثلاثية الأبعاد 🎮 لكل لعبة 3 خرائط بطريقة لعب مختلفة! «الطائر الشجاع» مجانية 🎉 وكل لعبة أخرى بـ 5 ريالات أو 50 ⭐</p>
       <div class="cta">
         <button class="btn pri" data-scroll="games">🎮 العب مجانًا الآن</button>
         <button class="btn ghost" data-scroll="how">كيف يعمل؟</button>
@@ -779,10 +779,10 @@ function A(k){
 const GAMES=[
  {id:'bird3d',name:'الطائر الشجاع',emoji:'🐦',age:'all',skill:'رد الفعل والتحكم',box:true,cost:0,desc:'🪽 3 خرائط: جزر السحاب · وادي الرياح · إنقاذ الفراخ',color:'linear-gradient(135deg,#7DD3FC,#0EA5E9)',ready:true,isNew:true},
  {id:'archery3d',name:'رامي السهام',emoji:'🏹',age:'all',skill:'الدقة والتركيز',box:true,cost:50,desc:'🎯 3 خرائط بأهداف واقعية متنوعة',color:'linear-gradient(135deg,#FDE68A,#D97706)',ready:true,isNew:true},
- {id:'duel3d',name:'مبارزة الفرسان',emoji:'⚔️',age:'all',skill:'الشجاعة وسرعة رد الفعل',box:true,cost:50,desc:'🕵️ ابحث عن اللصوص المختبئين وبارزهم',color:'linear-gradient(135deg,#CBD5E1,#475569)',ready:true,isNew:true},
- {id:'horse3d',name:'سباق الخيل وقفز الحواجز',emoji:'🐎',age:'all',skill:'التوقيت والتحكم',box:true,cost:50,desc:'🏇 سباقات وقفز حواجز تفاعلي',color:'linear-gradient(135deg,#FCD34D,#B45309)',ready:true,isNew:true},
+ {id:'party3d',name:'تحدّي الإقصاء',emoji:'🏃',age:'all',skill:'السرعة والتوقيت',box:true,cost:50,desc:'👑 20 لاعبًا وجولات إقصاء: أبواب الحظ والأرض المتساقطة والمطرقة',color:'linear-gradient(135deg,#C4B5FD,#7C3AED)',ready:true,isNew:true},
+ {id:'td3d',name:'دفاع البرج',emoji:'🏰',age:'all',skill:'التخطيط والاستراتيجية',box:true,cost:50,desc:'🛡️ ابنِ الأبراج وأوقف جيوش الوحوش الكرتونية',color:'linear-gradient(135deg,#FCD34D,#B45309)',ready:false},
  {id:'hunt',name:'صيد البرّ',emoji:'🦌',age:'all',skill:'الصبر والتصويب',box:true,cost:50,desc:'🏜️ رحلة صيد ثلاثية الأبعاد مع الصقر شاهين',color:'linear-gradient(135deg,#FDE68A,#B45309)',ready:true},
- {id:'sea3d',name:'صيد البحر',emoji:'🐟',age:'all',skill:'التصويب تحت الماء',box:true,cost:50,desc:'🤿 الغوص والصيد بمسدس الصيد البحري',color:'linear-gradient(135deg,#67E8F9,#0E7490)',ready:true,isNew:true}
+ {id:'kart3d',name:'سباق الكارت',emoji:'🏎️',age:'all',skill:'القيادة والسرعة',box:true,cost:50,desc:'🍌 سيارات صغيرة وصناديق مفاجآت وحلبات مجنونة',color:'linear-gradient(135deg,#67E8F9,#0E7490)',ready:false},{id:'hide3d',name:'الغميضة والتنكّر',emoji:'🙈',age:'all',skill:'الذكاء والملاحظة',box:true,cost:50,desc:'📦 تحوّل إلى أغراض واختبئ، أو ابحث عن المختبئين',color:'linear-gradient(135deg,#FBCFE8,#DB2777)',ready:false},{id:'island3d',name:'جزيرة البناء والنجاة',emoji:'🏝️',age:'all',skill:'الإبداع والتخطيط',box:true,cost:50,desc:'🪓 اجمع الموارد وابنِ بيتك واصمد حتى الصباح',color:'linear-gradient(135deg,#86EFAC,#15803D)',ready:false},{id:'city3d',name:'المدينة المفتوحة',emoji:'🏙️',age:'all',skill:'المسؤولية والتعاون',box:true,cost:50,desc:'🚒 تجوّل وقُد السيارات واعمل إطفائيًا وطبّاخًا وأكثر',color:'linear-gradient(135deg,#93C5FD,#1D4ED8)',ready:false}
 ];
 const NEED={penalty:0,race:0,letters:0,memory:0,xo:0,islamic:0,count:0,shapes:5,order:20,opposites:35,truefalse:45,simon:10,puzzle:15,math:25,spelling:30,flags:40,capitals:50,logic:60,clock:70,science:85,code:100};
 const TROPHIES=[{n:5,i:'🥉',t:'نجم صاعد'},{n:15,i:'🥈',t:'بطل واعد'},{n:30,i:'🥇',t:'عبقري'},{n:60,i:'👑',t:'ملك الذكاء'}];
@@ -1155,10 +1155,10 @@ const adminOn=()=>{try{return isAdmin()}catch(e){return false}};
 const CHESTS=[
  {id:'g_bird',name:'الطائر الشجاع',th:'ocean',free:true,cost:0,emoji:'🐦',color:'linear-gradient(135deg,#7DD3FC,#0369A1)',skill:'لعبة مجانية · 3 خرائط',games:['bird3d']},
  {id:'g_archery',name:'رامي السهام',th:'knight',cost:50,emoji:'🏹',color:'linear-gradient(135deg,#D97706,#78350F)',skill:'3 خرائط',games:['archery3d'],legacy:['chest2','chest3','chest4','chest5','chest6']},
- {id:'g_duel',name:'مبارزة الفرسان',th:'castle',cost:50,emoji:'⚔️',color:'linear-gradient(135deg,#94A3B8,#475569)',skill:'3 خرائط',games:['duel3d'],legacy:['chest2','chest3','chest4','chest5','chest6']},
- {id:'g_horse',name:'سباق الخيل وقفز الحواجز',th:'gold',cost:50,emoji:'🐎',color:'linear-gradient(135deg,#F5B400,#B45309)',skill:'3 خرائط',games:['horse3d'],legacy:['chest2','chest3','chest4','chest5','chest6']},
+ {id:'g_party',name:'تحدّي الإقصاء',th:'castle',cost:50,emoji:'🏃',color:'linear-gradient(135deg,#C4B5FD,#7C3AED)',skill:'3 خرائط',games:['party3d'],legacy:['chest2','chest3','chest4','chest5','chest6']},
+ {id:'g_td',name:'دفاع البرج',th:'gold',cost:50,emoji:'🏰',color:'linear-gradient(135deg,#F5B400,#B45309)',skill:'3 خرائط',games:['td3d'],legacy:['chest2','chest3','chest4','chest5','chest6']},
  {id:'g_hunt',name:'صيد البرّ',th:'shoot',cost:50,emoji:'🦌',color:'linear-gradient(135deg,#DC2626,#14532D)',skill:'رحلة صيد ثلاثية الأبعاد',games:['hunt'],legacy:['chest2','chest3','chest4','chest5','chest6']},
- {id:'g_sea',name:'صيد البحر',th:'ocean',cost:50,emoji:'🐟',color:'linear-gradient(135deg,#22D3EE,#0E7490)',skill:'3 خرائط',games:['sea3d'],legacy:['chest2','chest3','chest4','chest5','chest6']}];
+ {id:'g_kart',name:'سباق الكارت',th:'ocean',cost:50,emoji:'🏎️',color:'linear-gradient(135deg,#22D3EE,#0E7490)',skill:'3 خرائط',games:['kart3d'],legacy:['chest2','chest3','chest4','chest5','chest6']},{id:'g_hide',name:'الغميضة والتنكّر',th:'knight',cost:50,emoji:'🙈',color:'linear-gradient(135deg,#F9A8D4,#DB2777)',skill:'3 خرائط',games:['hide3d'],legacy:['chest2','chest3','chest4','chest5','chest6']},{id:'g_island',name:'جزيرة البناء والنجاة',th:'shoot',cost:50,emoji:'🏝️',color:'linear-gradient(135deg,#86EFAC,#15803D)',skill:'3 خرائط',games:['island3d'],legacy:['chest2','chest3','chest4','chest5','chest6']},{id:'g_city',name:'المدينة المفتوحة',th:'ocean',cost:50,emoji:'🏙️',color:'linear-gradient(135deg,#93C5FD,#1D4ED8)',skill:'3 خرائط',games:['city3d'],legacy:['chest2','chest3','chest4','chest5','chest6']}];
 const chestOf=id=>CHESTS.find(c=>c.games.includes(id));
 const chestOpen=ch=>!!ch&&(ch.free||owned.has(ch.id)||(ch.legacy||[]).some(id=>owned.has(id))||adminOn());
 const itemOf=id=>GAMES.find(x=>x.id===id)||CHESTS.find(x=>x.id===id);
@@ -1305,8 +1305,8 @@ const area=$('#area');let timers=[],busy=false,curId=null;
 const later=(f,ms)=>timers.push(setTimeout(f,ms));
 function clearAll(){timers.forEach(t=>{clearTimeout(t);clearInterval(t)});timers=[];busy=false}
 function stat(prog,score){$('#gProg').textContent=prog;$('#gScore').textContent='⭐ '+score}
-const LEVELED=new Set(['archery','duel','horserace','showjump','falcon','hunt','birds','snipe','wolves','defend','bird3d','archery3d','duel3d','horse3d','sea3d']),LVN=10,LVC={bird3d:3,archery3d:3,duel3d:3,horse3d:3,sea3d:3},lvn=id=>LVC[id]||LVN;let curLv=1;
-const LVNAME={bird3d:['☁️ جزر السحاب','🌪️ وادي الرياح','🐣 إنقاذ الفراخ'],archery3d:['🎯 الميدان','🌲 الغابة','🏰 أسوار القلعة'],duel3d:['🏘️ القرية','🌲 الغابة المظلمة','🏰 الحصن'],horse3d:['🏁 السباق','🏇 قفز الحواجز','🏜️ سباق الصحراء'],sea3d:['🐠 الشعاب المرجانية','🚢 السفينة الغارقة','🌊 أعماق البحر'],archery:['الهدف الثابت','بداية الريح','الهدف المتأرجح','ريح وتأرجح','البالونات','بالونات عالية','القرص الطائر','أهداف بعيدة','عاصفة الأسهم','بطولة الرماة 👑'],
+const LEVELED=new Set(['archery','duel','horserace','showjump','falcon','hunt','birds','snipe','wolves','defend','bird3d','archery3d','party3d','td3d','kart3d','hide3d','island3d','city3d']),LVN=10,LVC={bird3d:3,archery3d:3,party3d:3,td3d:3,kart3d:3,hide3d:3,island3d:3,city3d:3},lvn=id=>LVC[id]||LVN;let curLv=1;
+const LVNAME={bird3d:['☁️ جزر السحاب','🌪️ وادي الرياح','🐣 إنقاذ الفراخ'],archery3d:['🎯 الميدان','🌲 الغابة','🏰 أسوار القلعة'],party3d:['🚪 أبواب الحظ','🟨 الأرض المتساقطة','👑 المطرقة الدوّارة'],td3d:['🌳 الغابة','🏜️ الصحراء','🌋 البركان'],hide3d:['🏠 البيت','🏫 المدرسة','🎪 السيرك'],island3d:['🏝️ الشاطئ','🌲 الغابة','⛰️ الجبل'],city3d:['🚒 الإطفائي','🍕 المطعم','🚓 الدورية'],kart3d:['🏖️ الشاطئ','🏰 القلعة','🚀 الفضاء'],archery:['الهدف الثابت','بداية الريح','الهدف المتأرجح','ريح وتأرجح','البالونات','بالونات عالية','القرص الطائر','أهداف بعيدة','عاصفة الأسهم','بطولة الرماة 👑'],
  duel:['المبارزة الأولى','الفارس الأحمر','ضربتان متتاليتان','الفارس الأسود','خدعة الاتجاه','فارس الرمال','ثلاث ضربات','الخصوم الأربعة','الفارس المقنّع','بطل البطولة 👑'],
  horserace:['شوط التدريب','الشوط الأول','مضمار الوحل','سباق السرعة','غروب الصحراء','حواجز القش','سباق طويل','سباق ليلي 🌙','الأبطال','كأس الصحراء 👑'],
  showjump:['حواجز صغيرة','الجولة الأولى','حواجز عالية','المزدوج','قفزة الماء','الجولة السريعة','الثلاثي','سباق الغروب','جولة ليلية 🌙','البطولة الكبرى 👑'],
@@ -1335,7 +1335,7 @@ function openGame(id,lv){
   $('#owlPop').classList.remove('show','talking');clearAll();curId=id;$('#gTitle').textContent=g.emoji+' '+g.name;$('#game').classList.add('show');
   gameT0=Date.now();$('#buddy').className='buddy';$('#buddy').style.display='';$('#buddy').innerHTML=companionSVG();
   if(LEVELED.has(id)){if(!lv){$('#gTitle').textContent=g.emoji+' '+g.name;return levelPick(id)}curLv=Math.max(1,Math.min(lvn(id),lv));$('#gTitle').textContent=`${g.emoji} ${g.name} · م${curLv}`}
-  ({animals,letters,memory,math,flags,logic,science,code,capitals,puzzle,xo,clock,spelling,simon,islamic,count,shapes,order,opposites,truefalse,riddles,emojiq,whoami,mathriddles,matchpairs,arrange,fillblank,race,penalty,coinrun,tower:boxTower,hunt:boxHunt3D,bird3d:()=>box3D('bird3d.html'),archery3d:()=>box3D('archery3d.html'),duel3d:()=>box3D('duel3d.html'),horse3d:()=>box3D('horse3d.html'),sea3d:()=>box3D('sea3d.html'),birds:boxBirds,snipe:boxSnipe,wolves:boxWolves,defend:boxDefend,archery:boxArchery,duel:boxDuel,horserace:boxHorseRace,showjump:boxShowJump,falcon:boxFalcon,golf:boxGolf,gems:boxGems,potions:boxPotions,castle:boxCastle,diver:boxDiver,juggle:boxJuggle,flyer:boxFlyer,snake:boxSnake,maze:boxMaze,breakout:boxBreakout,jumper:boxJumper})[id]();
+  ({animals,letters,memory,math,flags,logic,science,code,capitals,puzzle,xo,clock,spelling,simon,islamic,count,shapes,order,opposites,truefalse,riddles,emojiq,whoami,mathriddles,matchpairs,arrange,fillblank,race,penalty,coinrun,tower:boxTower,hunt:boxHunt3D,bird3d:()=>box3D('bird3d.html'),archery3d:()=>box3D('archery3d.html'),party3d:()=>box3D('party3d.html'),td3d:()=>box3D('td3d.html'),hide3d:()=>box3D('hide3d.html'),island3d:()=>box3D('island3d.html'),city3d:()=>box3D('city3d.html'),kart3d:()=>box3D('kart3d.html'),birds:boxBirds,snipe:boxSnipe,wolves:boxWolves,defend:boxDefend,archery:boxArchery,duel:boxDuel,horserace:boxHorseRace,showjump:boxShowJump,falcon:boxFalcon,golf:boxGolf,gems:boxGems,potions:boxPotions,castle:boxCastle,diver:boxDiver,juggle:boxJuggle,flyer:boxFlyer,snake:boxSnake,maze:boxMaze,breakout:boxBreakout,jumper:boxJumper})[id]();
   renderVs();
 }
 $('#gBack').onclick=()=>{clearAll();vsStop();const vb=$('#vsBar');if(vb)vb.remove();$('#game').classList.remove('show')};
@@ -4538,7 +4538,7 @@ async function openAdmin(){
 $('#admBack').onclick=()=>{hide('adm');history.replaceState(null,'',location.pathname)};
 $('#admRef').onclick=()=>openAdmin();
 // ---- Auto-update: reload when a newer version is published
-const APP_VERSION='2026.12.13-110';
+const APP_VERSION='2026.12.13-111';
 (async()=>{try{if(!/^https?:/.test(location.protocol))return;const r=await fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text(),m=t.match(/const APP_VERSION='([^']+)'/);
   if(m&&m[1]!==APP_VERSION&&sessionStorage.getItem('bw_upd')!==m[1]){sessionStorage.setItem('bw_upd',m[1]);location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash)}}catch(e){}})();
 // ---- Friends: invite codes, preset voice messages, challenges, leaderboard
