@@ -1,5 +1,7 @@
 # بوكس برو — ألعاب تعليمية للأطفال
 
+الرابط: https://otbi531-stack.github.io/boxpro/
+
 موقع ثابت (HTML واحد + صور) يعمل على GitHub Pages، والحسابات عبر Firebase.
 
 ## الملفات
