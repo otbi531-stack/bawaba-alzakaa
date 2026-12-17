@@ -512,7 +512,7 @@ body.kidon .clouds{display:none}.clouds{transform:scaleY(.5);transform-origin:bo
   <div class="hero">
     <div>
       <h1>العب، تعلّم،<br><span>واجمع</span> <em>النجوم!</em> ⭐</h1>
-      <p>ألعاب تعليمية عربية ممتعة من 6 إلى 14 سنة. 9 ألعاب ثلاثية الأبعاد 🎮 لكل لعبة 3 خرائط بطريقة لعب مختلفة! «الطائر الشجاع» مجانية 🎉 وكل لعبة أخرى بـ 5 ريالات أو 50 ⭐</p>
+      <p>ألعاب تعليمية عربية ممتعة من 6 إلى 14 سنة. ألعاب ثلاثية الأبعاد 🎮 لكل لعبة 3 خرائط بطريقة لعب مختلفة! «سباق الكارت» مجانية 🎉 وكل لعبة أخرى بـ 5 ريالات أو 50 ⭐</p>
       <div class="cta">
         <button class="btn pri" data-scroll="games">🎮 العب مجانًا الآن</button>
         <button class="btn ghost" data-scroll="how">كيف يعمل؟</button>
@@ -1152,13 +1152,17 @@ $('#lkStars').onclick=()=>{hide('lockOv');openBuy($('#lkStars').dataset.id,+$('#
 $('#dBack').onclick=()=>{delArm=null;hide('dash')};
 const COST=30;const costOf=g=>g&&g.games?g.cost:(g&&g.cost)||COST;
 const adminOn=()=>{try{return isAdmin()}catch(e){return false}};
-const CHESTS=[
+const CHESTS_ALL=[
  {id:'g_bird',name:'الطائر الشجاع',th:'ocean',free:true,cost:0,emoji:'🐦',color:'linear-gradient(135deg,#7DD3FC,#0369A1)',skill:'لعبة مجانية · 3 خرائط',games:['bird3d']},
  {id:'g_archery',name:'رامي السهام',th:'knight',cost:50,emoji:'🏹',color:'linear-gradient(135deg,#D97706,#78350F)',skill:'3 خرائط',games:['archery3d'],legacy:['chest2','chest3','chest4','chest5','chest6']},
  {id:'g_party',name:'تحدّي الإقصاء',th:'castle',cost:50,emoji:'🏃',color:'linear-gradient(135deg,#C4B5FD,#7C3AED)',skill:'3 خرائط',games:['party3d'],legacy:['chest2','chest3','chest4','chest5','chest6']},
  {id:'g_td',name:'باركور الحواجز',th:'gold',cost:50,emoji:'🧗',color:'linear-gradient(135deg,#22D3EE,#0E7490)',skill:'3 خرائط',games:['obby3d'],legacy:['chest2','chest3','chest4','chest5','chest6']},
  {id:'g_hunt',name:'صيد البرّ',th:'shoot',cost:50,emoji:'🦌',color:'linear-gradient(135deg,#DC2626,#14532D)',skill:'رحلة صيد ثلاثية الأبعاد',games:['hunt'],legacy:['chest2','chest3','chest4','chest5','chest6']},
  {id:'g_kart',name:'سباق الكارت',th:'ocean',cost:50,emoji:'🏎️',color:'linear-gradient(135deg,#22D3EE,#0E7490)',skill:'3 خرائط',games:['kart3d'],legacy:['chest2','chest3','chest4','chest5','chest6']},{id:'g_hide',name:'الغميضة والتنكّر',th:'knight',cost:50,emoji:'🙈',color:'linear-gradient(135deg,#F9A8D4,#DB2777)',skill:'3 خرائط',games:['hide3d'],legacy:['chest2','chest3','chest4','chest5','chest6']},{id:'g_island',name:'جزيرة البناء والنجاة',th:'shoot',cost:50,emoji:'🏝️',color:'linear-gradient(135deg,#86EFAC,#15803D)',skill:'3 خرائط',games:['island3d'],legacy:['chest2','chest3','chest4','chest5','chest6']},{id:'g_city',name:'المدينة المفتوحة',th:'ocean',cost:50,emoji:'🏙️',color:'linear-gradient(135deg,#93C5FD,#1D4ED8)',skill:'3 خرائط',games:['city3d'],legacy:['chest2','chest3','chest4','chest5','chest6']}];
+// المعروض حاليًا: سباق الكارت (مجاني) وصيد البر — البقية مخفية بدون حذف
+const SHOWN=['g_kart','g_hunt'];const CHESTS=SHOWN.map(id=>CHESTS_ALL.find(c=>c.id===id)).filter(Boolean);
+CHESTS[0].free=true;CHESTS[0].cost=0;CHESTS[0].skill='لعبة مجانية · 3 خرائط';
+{const vis=new Set(CHESTS.flatMap(c=>c.games));GAMES.forEach(g=>{if(g.box&&!vis.has(g.id)){g.ready=false;g.hidden=true}})}
 const chestOf=id=>CHESTS.find(c=>c.games.includes(id));
 const chestOpen=ch=>!!ch&&(ch.free||owned.has(ch.id)||(ch.legacy||[]).some(id=>owned.has(id))||adminOn());
 const itemOf=id=>GAMES.find(x=>x.id===id)||CHESTS.find(x=>x.id===id);
@@ -4361,10 +4365,10 @@ function chestSVG(th,op){const P={pirate:['#8B5A2B','#6B4423','#3F3F46','#71717A
   const inside=op?`<ellipse cx="60" cy="44" rx="44" ry="7" fill="#2a1408"/><g class="glow"><ellipse cx="60" cy="42" rx="40" ry="12" fill="#FFE27A" opacity=".55"/></g><circle cx="44" cy="42" r="5" fill="#FACC15" stroke="#B8860B"/><circle cx="56" cy="40" r="5" fill="#FACC15" stroke="#B8860B"/><circle cx="70" cy="42" r="5" fill="#FACC15" stroke="#B8860B"/><path d="M78 36 l5 4 -5 6 -5 -6z" fill="#3B82F6"/><path d="M38 34 l4 4 -4 6 -4 -6z" fill="#EF4444"/>`:'';
   return `<svg viewBox="0 -14 120 110" width="84" height="77" xmlns="http://www.w3.org/2000/svg"><ellipse cx="60" cy="90" rx="50" ry="5" fill="rgba(0,0,0,.2)"/>${op?`<g class="lid" transform="rotate(-14 106 44) translate(0 -16)">${lidC}</g>`:''}${inside}${body}${bands}${lock}${op?'':`<g class="lid">${lidC}</g><text x="106" y="22" font-size="18" text-anchor="middle">🔒</text>`}</svg>`}
 function renderBox(){
-  const box=$('#boxView');if(!box||view!=='box')return;const list=GAMES.filter(g=>g.box&&g.ready),own=list.filter(isOpen).length;
+  const box=$('#boxView');if(!box||view!=='box')return;const list=GAMES.filter(g=>g.box&&g.ready&&!g.hidden),own=list.filter(isOpen).length;
   const tabs=`<div class="shoptabs boxtabs"><button class="${boxTab==='games'?'on':''}" data-bt="games">🎮 ألعاب مميزة</button><button class="${boxTab==='mons'?'on':''}" data-bt="mons">🐲 وحوشي</button></div>`;
   if(boxTab==='mons'){box.innerHTML=tabs+'<div id="monsView"></div>';box.querySelectorAll('[data-bt]').forEach(b=>b.onclick=()=>{boxTab=b.dataset.bt;shopPend=null;renderBox()});renderMons();return}
-  const exp=LS.get('bw_chest','g_bird'),nOpen=CHESTS.filter(chestOpen).length;
+  const exp=LS.get('bw_chest','g_kart'),nOpen=CHESTS.filter(chestOpen).length;
   try{LS.set('bw_owned_snap',{o:[...owned],a:adminOn()})}catch(e){}
   box.innerHTML=tabs+`<div class="boxhead"><div class="chest">🗝️</div><div><h3>صناديق الكنوز</h3><div class="meta">${CHESTS.length} صناديق · في كل صندوق 5 ألعاب · معك <b>${stars} ⭐</b> · فتحت ${nOpen} من ${CHESTS.length}</div>${adminOn()?'<div class="adminchip">👑 وضع الإدارة: كل الصناديق مفتوحة للمراجعة</div>':''}</div></div>
    ${CHESTS.map((ch,ci)=>{const op=chestOpen(ch),ex=exp===ch.id,gs=ch.games.map(id=>GAMES.find(g=>g.id===id)).filter(Boolean),an=chestAnim===ch.id;
@@ -4538,7 +4542,7 @@ async function openAdmin(){
 $('#admBack').onclick=()=>{hide('adm');history.replaceState(null,'',location.pathname)};
 $('#admRef').onclick=()=>openAdmin();
 // ---- Auto-update: reload when a newer version is published
-const APP_VERSION='2026.12.14-119';
+const APP_VERSION='2026.12.17-120';
 (async()=>{try{if(!/^https?:/.test(location.protocol))return;const r=await fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text(),m=t.match(/const APP_VERSION='([^']+)'/);
   if(m&&m[1]!==APP_VERSION&&sessionStorage.getItem('bw_upd')!==m[1]){sessionStorage.setItem('bw_upd',m[1]);location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash)}}catch(e){}})();
 // ---- Friends: invite codes, preset voice messages, challenges, leaderboard
