@@ -686,13 +686,16 @@ body.kidon .clouds{display:none}.clouds{transform:scaleY(.5);transform-origin:bo
   <button class="x" data-close="buyOv">✕</button>
   <div class="ph"><div class="e" id="bEmoji"></div><div><h3 id="bName"></h3><div class="meta" id="bMeta"></div></div></div>
   <div class="paybox">
-    <div class="pstep"><b>1</b><span>حوّل <b id="bPrice"></b> عبر <b style="color:#4F008C">STC Bank</b> إلى الرقم:</span></div>
+    <div class="pstep"><b>1</b><span>حوّل <b id="bPrice"></b> بإحدى الطريقتين:</span></div>
+    <div style="text-align:center;margin:6px 0 4px"><img src="img/pay-qr.png" alt="رمز الدفع" style="width:150px;border-radius:14px;box-shadow:0 3px 10px rgba(0,0,0,.2)"><div class="meta" style="margin-top:4px">📱 <b style="color:#4F008C">عملاء STC Bank:</b> امسح الرمز من تطبيق البنك</div></div>
+    <div class="meta" style="text-align:center;margin:2px 0 4px">🏦 <b>أو من أي بنك:</b> حوّل إلى رقم الجوال</div>
     <div class="pnum"><span id="bNum" dir="ltr">0505550531</span><button class="sbtn" id="bCopy">📋 نسخ</button></div>
     <div class="pstep"><b>2</b><span>اكتب هذا الرمز في ملاحظة التحويل:</span></div>
     <div class="pnum"><span id="bRef" dir="ltr"></span><button class="sbtn" id="bCopyRef">📋 نسخ</button></div>
     <div class="pstep"><b>3</b><span>بعد التحويل اضغط الزر بالأسفل لإرسال طلبك</span></div>
   </div>
   <button class="btn blue full" id="bPay">✅ حوّلت المبلغ، أرسل الطلب</button>
+  <button class="btn full" id="bWa" style="margin-top:8px;background:#25D366;color:#fff">🧾 أرسل إيصال التحويل على الواتساب</button>
   <div class="note">⏳ تُضاف نجومك تلقائيًا بعد التأكد من وصول التحويل</div>
 </div></div>
 
@@ -1295,6 +1298,7 @@ function openBuy(id,starsN){
 async function copyTxt(t){try{await navigator.clipboard.writeText(t);toast('📋 تم النسخ')}catch(e){toast('انسخ الرقم يدويًا: '+t)}}
 $('#bCopy').onclick=()=>copyTxt(PAY_NUMBER);
 $('#bCopyRef').onclick=()=>copyTxt(buyRef);
+$('#bWa').onclick=()=>{const b=buying||{},k=activeKid();const what=b.stars?`${b.stars} نجمة`:(b.name||'لعبة');const t=`السلام عليكم، حوّلت ${b.price} ريال في بوكس برو 🎮\nاللاعب: ${k?k.name:(user&&user.name)||''}\nالطلب: ${what}\nالرمز: ${buyRef}\n(أرفقت صورة الإيصال)`;window.open('https://wa.me/966'+PAY_NUMBER.replace(/^0/,'')+'?text='+encodeURIComponent(t),'_blank')};
 $('#bPay').onclick=async()=>{
   const b=buying,k=activeKid(),btn=$('#bPay');btn.disabled=true;btn.textContent='⏳ جارٍ إرسال الطلب...';
   try{await B.createRequest({uid:user.uid,email:(user.email||'').toLowerCase(),name:k?k.name:(user.name||''),kind:b.stars?'stars':'game',stars:b.stars||0,game:b.id||null,price:b.price,ref:buyRef,status:'pending',applied:false});
@@ -4542,7 +4546,7 @@ async function openAdmin(){
 $('#admBack').onclick=()=>{hide('adm');history.replaceState(null,'',location.pathname)};
 $('#admRef').onclick=()=>openAdmin();
 // ---- Auto-update: reload when a newer version is published
-const APP_VERSION='2026.12.17-121';
+const APP_VERSION='2026.12.17-122';
 (async()=>{try{if(!/^https?:/.test(location.protocol))return;const r=await fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text(),m=t.match(/const APP_VERSION='([^']+)'/);
   if(m&&m[1]!==APP_VERSION&&sessionStorage.getItem('bw_upd')!==m[1]){sessionStorage.setItem('bw_upd',m[1]);location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash)}}catch(e){}})();
 // ---- Friends: invite codes, preset voice messages, challenges, leaderboard
