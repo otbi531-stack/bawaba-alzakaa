@@ -67,7 +67,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#E9C891;font-family:Ta
 <canvas id="mm" width="184" height="184"></canvas>
 <div id="talk"></div><div id="msg"></div>
 <div id="scope"></div><div id="cross"></div><div id="breath">🫁 احبس نفسك ليثبت الدربيل<i><b></b></i></div><div id="ammo"></div>
-<div id="joy" hidden style="display:none!important"><div id="knob"></div></div><div id="ftip" style="position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:5;background:rgba(15,23,42,.55);color:#fff;border-radius:16px;padding:7px 13px;font-weight:800;font-size:13px;white-space:nowrap;pointer-events:none;transition:opacity .6s">👆 اسحب إصبعك في أي مكان لتمشي · اسحب بعيدًا لتركض 🏃</div>
+<div id="joy" hidden style="display:none!important"><div id="knob"></div></div><div id="ftip" style="position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:5;background:rgba(15,23,42,.55);color:#fff;border-radius:16px;padding:7px 13px;font-weight:800;font-size:13px;white-space:nowrap;pointer-events:none;transition:opacity .6s">👈 اسحب يسار الشاشة لتمشي وتركض · اسحب يمينها لتلف الكاميرا 👉</div>
 <button class="btn" id="sneak">🧎 تسلّل</button><button class="btn" id="hawk">🦅 الصقر</button><button class="btn" id="aim">🎯 صوّب</button><button class="btn" id="exitAim">↩️ رجوع</button><button class="btn" id="fireb">🔥<br>صوّب</button><button class="btn" id="scopeb">🔭 دربيل</button>
 <button class="btn" id="carb" style="display:none">🚗 اركب</button><span class="pill" id="spd" style="position:fixed;left:14px;bottom:calc(110px + env(safe-area-inset-bottom));z-index:5;display:none;font-size:16px"></span>
 <div id="lobby" class="ovl"><div class="lt">صيد البرّ</div><div class="lmap" id="lbmap"></div><div class="coins">🪙 <span class="cn"></span></div>
@@ -213,12 +213,14 @@ function hunter(o=CH){const g=new THREE.Group(),th=o.camo?new THREE.MeshStandard
   else{const cm=o.camo?th:MAT(0x3F4A2A);const cp=new THREE.Mesh(new THREE.SphereGeometry(.32,12,8,0,Math.PI*2,0,Math.PI/2),cm);cp.position.y=.06;head.add(cp);const vz=new THREE.Mesh(new THREE.BoxGeometry(.4,.03,.28),cm);vz.position.set(0,.08,.36);head.add(vz)}
   [-.1,.1].forEach(x=>{const e=new THREE.Mesh(new THREE.SphereGeometry(.04,5,4),MAT(0x111111));e.position.set(x,.02,.28);head.add(e)});const bd=new THREE.Mesh(new THREE.SphereGeometry(.2,6,5,0,Math.PI*2,Math.PI*.5,Math.PI*.5),MAT(o.id==='h4'?0xD6D3D1:0x2B1A0A));bd.position.set(0,-.05,.12);head.add(bd);
   const limb=(x,y,len,mat,r)=>{const p=new THREE.Group();p.position.set(x,y,0);const m=new THREE.Mesh(new THREE.CapsuleGeometry(r,len,3,6),mat);m.position.y=-len/2-r;p.add(m);g.add(p);return p};
+  const leg=(x,mat)=>{const p=new THREE.Group();p.position.set(x,.95,0);const th2=new THREE.Mesh(new THREE.CapsuleGeometry(.11,.3,3,6),mat);th2.position.y=-.25;p.add(th2);const kn=new THREE.Group();kn.position.y=-.48;p.add(kn);const sh2=new THREE.Mesh(new THREE.CapsuleGeometry(.095,.3,3,6),mat);sh2.position.y=-.22;kn.add(sh2);
+    const ft=new THREE.Mesh(new THREE.BoxGeometry(.17,.1,.32),MAT(o.hat==='shemagh'?0x5B3A1E:0x2B2118,{roughness:.8}));ft.position.set(0,-.44,.07);kn.add(ft);g.add(p);p.userData.kn=kn;return p};
   const arm=x=>{const p=new THREE.Group();p.position.set(x,2.02,0);const up=new THREE.Mesh(new THREE.CapsuleGeometry(.11,.26,3,6),th);up.position.y=-.24;p.add(up);const fo=new THREE.Group();fo.position.y=-.5;p.add(fo);const lo=new THREE.Mesh(new THREE.CapsuleGeometry(.1,.24,3,6),th);lo.position.y=-.2;fo.add(lo);const hd=new THREE.Mesh(new THREE.SphereGeometry(.1,8,6),skin);hd.position.y=-.42;fo.add(hd);g.add(p);p.userData.fo=fo;return p};
-  const lA=arm(-.47),rA=arm(.47),lL=limb(-.16,.6,.35,MAT(o.hat==='shemagh'?0x6B4F35:0x4B3A28),.1),rL=limb(.16,.6,.35,MAT(o.hat==='shemagh'?0x6B4F35:0x4B3A28),.1);
+  const lA=arm(-.47),rA=arm(.47),lL=leg(-.15,MAT(o.hat==='shemagh'?0x6B4F35:0x4B3A28)),rL=leg(.15,MAT(o.hat==='shemagh'?0x6B4F35:0x4B3A28));
   if(o.glove){const gl=new THREE.Mesh(new THREE.CylinderGeometry(.13,.12,.32,8),MAT(0x7C4A1E));gl.position.y=-.3;lA.userData.fo.add(gl)}
   if(o.pack){const pk=new THREE.Mesh(new THREE.BoxGeometry(.55,.65,.3),MAT(0x6B4F2A));pk.position.set(0,1.75,-.45);g.add(pk);const rl=new THREE.Mesh(new THREE.CylinderGeometry(.1,.1,.6,8),MAT(0x3F6212));rl.rotation.z=Math.PI/2;rl.position.set(0,2.12,-.45);g.add(rl)}
   const rf=new THREE.Group();rf.position.set(0,1.75,o.pack?-.66:-.42);rf.rotation.set(0,0,.7);g.add(rf);const st=new THREE.Mesh(new THREE.BoxGeometry(.09,1.6,.12),MAT(0x6B3F1D));rf.add(st);const br=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,.9,6),MAT(0x374151,{metalness:.6}));br.position.y=1.1;rf.add(br);
-  g.userData={lA,rA,lL,rL,head,rf,backZ:o.pack?-.66:-.42};g.traverse(m=>{if(m.isMesh)m.castShadow=true});return g}
+  g.userData={lA,rA,lL,rL,head,rf,robe,backZ:o.pack?-.66:-.42};g.traverse(m=>{if(m.isMesh)m.castShadow=true});return g}
 function car(id,md){const sp=CARS.find(c=>c.id===id),g=new THREE.Group(),body=new THREE.Group();g.add(body);const bc=MAT(md.color,{roughness:.35,metalness:.35,flatShading:false}),dk=MAT(0x1F2937,{roughness:.7}),gl=MAT(0x1E293B,{roughness:.1,metalness:.5}),chrome=MAT(0xD1D5DB,{metalness:.9,roughness:.2});
   const box=(w,h,l,x,y,z,m=bc)=>{const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,l),m);b.position.set(x,y,z);body.add(b);return b};
   let W2=.95,WB=1.45,R=.42,roofY=2.15,roofZ=-.3,roofL=2.3;
@@ -277,7 +279,7 @@ const TIME=170+LV*14;let tleft=TIME,score=0,penal=0,fired=0,hits=0,state='lobby'
 function updGoal(){$('#goal').textContent=`${goalTxt()} · ⭐ ${score}`}updGoal();
 
 // ---------- input
-let jx=0,jz=0,jId=null,yaw=Math.PI*.9,pitch=.45,dId=null,dX=0,dY=0,mode='walk',crouch=false;const joy=$('#joy'),knob=$('#knob');
+let cId=null,cX=0,cY=0,camT=0,jx=0,jz=0,jId=null,yaw=Math.PI*.9,pitch=.45,dId=null,dX=0,dY=0,mode='walk',crouch=false;const joy=$('#joy'),knob=$('#knob');
 function jm(e){const r=joy.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;let dx=e.clientX-cx,dy=e.clientY-cy;const L=Math.hypot(dx,dy),Mx=r.width/2-16;if(L>Mx){dx*=Mx/L;dy*=Mx/L}knob.style.transform=`translate(${dx}px,${dy}px)`;jx=dx/Mx;jz=dy/Mx}
 joy.addEventListener('pointerdown',e=>{jId=e.pointerId;joy.setPointerCapture(jId);jm(e);e.stopPropagation()});joy.addEventListener('pointermove',e=>{if(e.pointerId===jId)jm(e)});
 const je=e=>{if(e.pointerId!==jId)return;jId=null;jx=jz=0;knob.style.transform=''};joy.addEventListener('pointerup',je);joy.addEventListener('pointercancel',je);
@@ -285,11 +287,11 @@ $('#sneak').onclick=()=>{crouch=!crouch;$('#sneak').classList.toggle('on',crouch
 // aim state
 let aYaw=0,aPitch=0,scoped=false,hold=0,holdT=null,aDown=null,mag=5,bolt=0,rel=0,kick=0,slow=1,bullets=[],flashT=0;
 const keys={};addEventListener('keydown',e=>keys[e.key]=1);addEventListener('keyup',e=>keys[e.key]=0);
-cv.addEventListener('pointerdown',e=>{if(state!=='play')return;cv.setPointerCapture(e.pointerId);if(mode==='walk'||mode==='drive'){if(dId!==null)return;dId=e.pointerId;dX=e.clientX;dY=e.clientY;return}
+cv.addEventListener('pointerdown',e=>{if(state!=='play')return;cv.setPointerCapture(e.pointerId);if(mode==='walk'&&e.clientX>innerWidth*.55&&cId===null){cId=e.pointerId;cX=e.clientX;cY=e.clientY;return}if(mode==='walk'||mode==='drive'){if(dId!==null)return;dId=e.pointerId;dX=e.clientX;dY=e.clientY;return}
   aDown={id:e.pointerId,x:e.clientX,y:e.clientY,t:performance.now(),mv:0}});
-cv.addEventListener('pointermove',e=>{if(mode==='walk'||mode==='drive'){if(e.pointerId!==dId)return;let dx=e.clientX-dX,dy=e.clientY-dY,L=Math.hypot(dx,dy);const RJ=60;if(L>RJ*1.4){const k=(L-RJ*1.4)/L;dX+=dx*k;dY+=dy*k;dx=e.clientX-dX;dy=e.clientY-dY;L=Math.hypot(dx,dy)}if(L>8){const m=Math.min(1,L/RJ);jx=dx/L*m;jz=dy/L*m}else jx=jz=0;if(L>25){const t=$('#ftip');if(t)t.style.opacity=0}return}
+cv.addEventListener('pointermove',e=>{if(e.pointerId===cId){yaw-=(e.clientX-cX)*.0065;pitch=Math.max(.08,Math.min(.85,pitch+(e.clientY-cY)*.003));cX=e.clientX;cY=e.clientY;camT=1.8;const t=$('#ftip');if(t)t.style.opacity=0;return}if(mode==='walk'||mode==='drive'){if(e.pointerId!==dId)return;let dx=e.clientX-dX,dy=e.clientY-dY,L=Math.hypot(dx,dy);const RJ=60;if(L>RJ*1.4){const k=(L-RJ*1.4)/L;dX+=dx*k;dY+=dy*k;dx=e.clientX-dX;dy=e.clientY-dY;L=Math.hypot(dx,dy)}if(L>8){const m=Math.min(1,L/RJ);jx=dx/L*m;jz=dy/L*m}else jx=jz=0;if(L>25){const t=$('#ftip');if(t)t.style.opacity=0}return}
   if(!aDown||e.pointerId!==aDown.id)return;const dx=e.clientX-aDown.x,dy=e.clientY-aDown.y;aDown.mv+=Math.hypot(dx,dy);const k=scoped?.0011:.004;aYaw-=dx*k;aPitch=Math.max(-.5,Math.min(.4,aPitch-dy*k));if(Math.hypot(dx,dy)>4)hold=Math.min(hold,.35);aDown.x=e.clientX;aDown.y=e.clientY});
-cv.addEventListener('pointerup',e=>{if(mode==='walk'||mode==='drive'){if(e.pointerId===dId){dId=null;jx=jz=0}return}if(aDown&&e.pointerId===aDown.id)aDown=null});
+cv.addEventListener('pointercancel',e=>{if(e.pointerId===cId)cId=null;if(e.pointerId===dId){dId=null;jx=jz=0}});cv.addEventListener('pointerup',e=>{if(e.pointerId===cId){cId=null;return}if(mode==='walk'||mode==='drive'){if(e.pointerId===dId){dId=null;jx=jz=0}return}if(aDown&&e.pointerId===aDown.id)aDown=null});
 // aim mode
 let hawkCD=0,hawkTarget=null,hawkT=0;
 $('#hawk').onclick=()=>{if(hawkCD>0||state!=='play')return;const pr=ANIMS.filter(a=>a.st==='live'&&!a.sp.friend).sort((a,b)=>dist(a)-dist(b));if(!pr.length)return;hawkTarget=pr[0];hawkT=9;hawkCD=25;SND.hawk();say(`شاهين وجد <b>${NM[hawkTarget.type]}</b>! انظر أين يحوم فوقه 👀`,4)};
@@ -365,15 +367,15 @@ function frame(now){const rdt=Math.min(.05,(now-last)/1000);last=now;slow=bullet
   windT-=dt;if(windT<=0){windT=30;windA+=rnd(-.8,.8);msg('🌬️ تغيّر اتجاه الريح','#fff')}
   // hunter walk
   let mx=jx,mz=jz;if(typeof curSpd==='undefined')window.curSpd=0;if(keys.ArrowLeft)mx=-1;if(keys.ArrowRight)mx=1;if(keys.ArrowUp)mz=-1;if(keys.ArrowDown)mz=1;const mg=Math.min(1,Math.hypot(mx,mz)),u=P.userData;
-  if(mode==='walk'&&mg>.08&&state==='play'){const ang=Math.atan2(-mx,-mz)+yaw,run=!crouch&&mg>.85,tgt=(crouch?3.3:run?9.5:6.8)*mg*CH.spd;curSpd+=(tgt-curSpd)*Math.min(1,dt*6);const spd=curSpd;if(mz<.35){let dy2=ang-yaw;while(dy2>Math.PI)dy2-=Math.PI*2;while(dy2<-Math.PI)dy2+=Math.PI*2;yaw+=dy2*Math.min(1,dt*(run?1.6:1.1))}u.run=run;let nx=P.position.x+Math.sin(ang)*spd*dt,nz=P.position.z+Math.cos(ang)*spd*dt;
-    for(const o of colliders){const ddx=nx-o.x,ddz=nz-o.z,dd=Math.hypot(ddx,ddz),m=o.r+.45;if(dd<m&&dd>0){nx=o.x+ddx/dd*m;nz=o.z+ddz/dd*m}}
-    if(Math.hypot(nx,nz)<LIM-3&&!(MI===3&&Math.hypot(nx-POND.x,nz-POND.z)<POND.r-1)){P.position.x=nx;P.position.z=nz}let dr=ang-P.rotation.y;while(dr>Math.PI)dr-=Math.PI*2;while(dr<-Math.PI)dr+=Math.PI*2;P.rotation.y+=dr*Math.min(1,dt*10);walkPh+=dt*spd*1.55}else{walkPh*=.85;curSpd*=.8;u.run=false}
-  const mv=Math.min(1,curSpd/6.8),sw=Math.sin(walkPh)*(u.run?1.15:.85)*Math.max(.15,mv),k8=Math.min(1,dt*12);u.lL.rotation.x=-sw;u.rL.rotation.x=sw;
+  if(mode==='walk'&&mg>.08&&state==='play'){const ang=Math.atan2(-mx,-mz)+yaw,run=!crouch&&mg>.75,tgt=(crouch?3.6:run?11.5:7.6)*Math.max(.45,mg)*CH.spd;curSpd+=(tgt-curSpd)*Math.min(1,dt*(tgt>curSpd?11:14));const spd=curSpd;if(mz<-.3&&camT<=0){let dy2=ang-yaw;while(dy2>Math.PI)dy2-=Math.PI*2;while(dy2<-Math.PI)dy2+=Math.PI*2;yaw+=dy2*Math.min(1,dt*(run?1.4:.9))}u.run=run;let nx=P.position.x+Math.sin(ang)*spd*dt,nz=P.position.z+Math.cos(ang)*spd*dt;
+    for(let it=0;it<2;it++)for(const o of colliders){const ddx=nx-o.x,ddz=nz-o.z,dd=Math.hypot(ddx,ddz),m=o.r+.42;if(dd<m&&dd>1e-4){nx=o.x+ddx/dd*m;nz=o.z+ddz/dd*m}}
+    {const rr=Math.hypot(nx,nz),RM=LIM-3;if(rr>RM){nx*=RM/rr;nz*=RM/rr}}if(MI===3){const px=nx-POND.x,pz=nz-POND.z,pr=Math.hypot(px,pz),PM=POND.r-1;if(pr<PM&&pr>1e-4){nx=POND.x+px/pr*PM;nz=POND.z+pz/pr*PM}}P.position.x=nx;P.position.z=nz;let dr=ang-P.rotation.y;while(dr>Math.PI)dr-=Math.PI*2;while(dr<-Math.PI)dr+=Math.PI*2;P.rotation.y+=dr*Math.min(1,dt*16);walkPh+=dt*(2.2+spd*1.05)}else{walkPh*=.85;curSpd*=.8;u.run=false}
+  camT=Math.max(0,camT-dt);const mv=Math.min(1,curSpd/7.6),amp=(u.run?.95:.6)*Math.min(1,mv*1.4),sw=Math.sin(walkPh)*amp,k8=Math.min(1,dt*12);u.lL.rotation.x=-sw;u.rL.rotation.x=sw;{const kb=u.run?1.5:.95;u.lL.userData.kn.rotation.x=Math.max(0,Math.sin(walkPh+1.3))*kb*Math.min(1,mv*1.4);u.rL.userData.kn.rotation.x=Math.max(0,Math.sin(walkPh+1.3+Math.PI))*kb*Math.min(1,mv*1.4)}if(u.robe)u.robe.rotation.x=-Math.abs(sw)*.05-(u.run?.06:0)*mv;
   const holdR=crouch;if(holdR!==u.held){u.held=holdR;if(holdR){u.rf.position.set(.05,1.62,.62);u.rf.rotation.set(Math.PI/2-.12,0,0)}else{u.rf.position.set(0,1.75,u.backZ);u.rf.rotation.set(0,0,.7)}}
   const L=u.lA,Rr=u.rA;if(holdR){L.rotation.x+=(-1.25+sw*.08-L.rotation.x)*k8;Rr.rotation.x+=(-.95+sw*.08-Rr.rotation.x)*k8;L.rotation.z+=(-.35-L.rotation.z)*k8;Rr.rotation.z+=(.2-Rr.rotation.z)*k8;L.userData.fo.rotation.x+=(-.5-L.userData.fo.rotation.x)*k8;Rr.userData.fo.rotation.x+=(-1.0-Rr.userData.fo.rotation.x)*k8}
   else{L.rotation.x+=(sw-L.rotation.x)*k8;Rr.rotation.x+=(-sw-Rr.rotation.x)*k8;L.rotation.z+=(-.2-L.rotation.z)*k8;Rr.rotation.z+=(.2-Rr.rotation.z)*k8;L.userData.fo.rotation.x+=((-.25-Math.max(0,sw)*.9*(u.run?1.3:1))-L.userData.fo.rotation.x)*k8;Rr.userData.fo.rotation.x+=((-.25-Math.max(0,-sw)*.9*(u.run?1.3:1))-Rr.userData.fo.rotation.x)*k8}
-  P.rotation.x=0;u.head.rotation.x=u.run?.12:0;P.scale.y+=((crouch?.78:1)-P.scale.y)*Math.min(1,dt*8);
-  P.position.y+=((gy(P.position.x,P.position.z)+Math.abs(Math.sin(walkPh))*.06)-P.position.y)*Math.min(1,dt*14);
+  P.rotation.x+=(((u.run?.16:.05)*mv)-P.rotation.x)*Math.min(1,dt*8);P.rotation.z=Math.sin(walkPh)*.035*mv;u.head.rotation.x=-P.rotation.x*.6;P.scale.y+=((crouch?.78:1)-P.scale.y)*Math.min(1,dt*8);
+  P.position.y+=((gy(P.position.x,P.position.z)+Math.abs(Math.cos(walkPh))*(u.run?.13:.07)*mv)-P.position.y)*Math.min(1,dt*16);
   if(mode==='drive'&&CARG&&state==='play')driveStep(dt);carUI();
   stepAnimals(dt);stepBullets(dt);
   for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.v.y-=8*dt;p.m.position.addScaledVector(p.v,dt);p.l-=dt;p.m.material.opacity=Math.max(0,p.l);if(p.l<=0){S.remove(p.m);parts.splice(i,1)}}
@@ -382,7 +384,7 @@ function frame(now){const rdt=Math.min(.05,(now-last)/1000);last=now;slow=bullet
   hawkCD=Math.max(0,hawkCD-dt);$('#hawk').disabled=hawkCD>0;$('#hawk').textContent=hawkCD>0?`🦅 ${Math.ceil(hawkCD)}`:'🦅 الصقر';let hx,hz,hy;
   if(hawkT>0&&hawkTarget&&hawkTarget.st==='live'){hawkT-=dt;const tp=hawkTarget.g.position;hx=tp.x+Math.cos(T*1.6)*5;hz=tp.z+Math.sin(T*1.6)*5;hy=tp.y+9}
   else if(gateOn){hx=GATE.position.x+Math.cos(T*1.4)*4;hz=GATE.position.z+Math.sin(T*1.4)*4;hy=GATE.position.y+7}
-  else{hx=P.position.x+Math.cos(-P.rotation.y)*1.3;hz=P.position.z+Math.sin(-P.rotation.y)*1.3;hy=P.position.y+3.6+Math.sin(T*2)*.3}
+  else{hx=P.position.x+Math.cos(-P.rotation.y)*2.6+Math.sin(P.rotation.y)*2.2;hz=P.position.z+Math.sin(-P.rotation.y)*2.6+Math.cos(P.rotation.y)*2.2;hy=P.position.y+5.2+Math.sin(T*2)*.3}
   const hv=new THREE.Vector3(hx,hy,hz),k=Math.min(1,dt*(hawkT>0||gateOn?1.6:2.6));const prev=HAWK.position.clone();HAWK.position.lerp(hv,k);const mvd=HAWK.position.clone().sub(prev);if(mvd.lengthSq()>1e-6)HAWK.rotation.y=Math.atan2(mvd.x,mvd.z);
   const fl=Math.sin(T*(mvd.length()>.05?12:6))*.6;HAWK.userData.L.rotation.z=-fl;HAWK.userData.R.rotation.z=fl;
   // gate reach
@@ -393,7 +395,7 @@ function frame(now){const rdt=Math.min(.05,(now-last)/1000);last=now;slow=bullet
   // timers
   if(bolt>0){bolt-=dt;if(bolt<=0&&mag>0)SND.bolt()}if(rel>0){rel-=dt;if(rel<=0){rel=0;mag=5;updAmmo()}}kick=Math.max(0,kick-dt*5);
   // camera
-  if(mode==='drive'&&CARG){camDrive(dt)}else if(mode==='walk'){const cd=11,ch=2.6+pitch*7;v3.set(P.position.x-Math.sin(yaw)*cd,P.position.y+ch,P.position.z-Math.cos(yaw)*cd);const th=gy(v3.x,v3.z)+1.5;if(v3.y<th)v3.y=th;cam.position.lerp(v3,Math.min(1,dt*5));cam.lookAt(P.position.x,P.position.y+1.8,P.position.z);
+  if(mode==='drive'&&CARG){camDrive(dt)}else if(mode==='walk'){const cd=7.5+pitch*3,ch=1.6+pitch*5.5;v3.set(P.position.x-Math.sin(yaw)*cd,P.position.y+ch,P.position.z-Math.cos(yaw)*cd);const th=gy(v3.x,v3.z)+1.5;if(v3.y<th)v3.y=th;cam.position.lerp(v3,Math.min(1,dt*(cId!==null?14:7)));cam.lookAt(P.position.x+Math.sin(yaw)*1.5,P.position.y+1.9,P.position.z+Math.cos(yaw)*1.5);
     if(cam.fov!==58){cam.fov=58;cam.updateProjectionMatrix()}}
   else{if(scoped)hold+=rdt;const eye=P.position.clone().add(new THREE.Vector3(0,crouch?1.3:2.1,0));cam.position.copy(eye);const sw2=scoped?swayOff():[0,0],d=new THREE.Vector3(Math.sin(aYaw+sw2[0])*Math.cos(aPitch+sw2[1]+kick*.04),Math.sin(aPitch+sw2[1]+kick*.04),Math.cos(aYaw+sw2[0])*Math.cos(aPitch+sw2[1]+kick*.04));cam.lookAt(eye.clone().add(d));
     const fov=scoped?58/(3.4+F):58;if(Math.abs(cam.fov-fov)>.1){cam.fov+=(fov-cam.fov)*Math.min(1,rdt*12);cam.updateProjectionMatrix()}FPR.visible=!scoped;FPR.position.z=-.42+kick*.08;FPR.rotation.x=kick*.12+(rel>0?Math.sin(Math.min(1,(1.6-rel)/1.6)*Math.PI)*.6:0);
